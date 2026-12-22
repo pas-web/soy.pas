@@ -138,6 +138,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
 .pie-texto{font-size:.86rem;color:var(--tinta-suave);line-height:1.5;text-align:right}
 @media(max-width:680px){.pie-texto{text-align:left}}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -184,6 +191,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -307,6 +315,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
 <div class="cita">
   <blockquote>"El cuidado de nuestro campus es responsabilidad de todas y todos. Cada acción cuenta para construir una universidad sustentable, limpia, segura y respetuosa con el medio ambiente."</blockquote>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">

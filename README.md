@@ -13,7 +13,7 @@ Reúne en un solo lugar horarios, becas, titulación, servicio social, práctica
 | `horarios.html` ◆ | Horario por día y por semana, optativas, calendario del teléfono y WhatsApp |
 | `calendario.html` ◆ | Fechas clave y calendario mes a mes |
 | `asistencia.html` ◆ | Profesores y coordinación: pase de lista, avisos y espacios libres |
-| `practicas.html`, `servicio-social.html`, `titulacion.html`, `movilidad.html`, `horas.html` | Trámites |
+| `becas.html`, `practicas.html`, `servicio-social.html`, `titulacion.html`, `movilidad.html`, `horas.html` | Trámites |
 | `consejo.html`, `reglamento.html`, `salones.html` | Consejo interno y normativa |
 | `bolsa.html`, `egresados.html` | Bolsa de trabajo (se genera desde `_bolsa/`) y egresados |
 | `portada-pas.jpg` | Imagen de la vista previa al compartir por WhatsApp |
@@ -56,7 +56,7 @@ Decisiones de diseño y técnica que las páginas nuevas deben respetar (cada ar
 - [ ] Fijar permiso "Lector" en Drive a las dos bases de datos de Horas extracurriculares.
 - [ ] Plantilla de solicitud de "Créditos" del Consejo: en el sitio original es una imagen sin documento; falta la URL del documento real para integrarla.
 - [ ] Correo de contacto de coordinación en las cajas de ayuda de Prácticas y Horas.
-- [ ] Migrar Becas, que sigue en Google Sites.
+- [ ] `servicio-social.html`: cambiar cada semestre el `cc=` del recibo de pago.
 - [ ] Fechas de las sesiones del Consejo 2027-1 en `consejo.html`.
 
 ## Créditos

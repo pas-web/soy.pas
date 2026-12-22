@@ -104,7 +104,7 @@ h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,4.6vw,3.3re
   display:grid;place-items:center;font-size:.95rem;font-weight:900;flex-shrink:0;
 }
 .badge{font-family:'Instrument Sans',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;white-space:nowrap}
-.badge-prep{background:var(--crema-2);color:#7A6B33}
+.badge-prep{background:var(--crema-2);color:#5F5226}
 .opcion-cuerpo{padding:.2rem 1.3rem 1.4rem;border-top:1px solid #EFEADD}
 
 .requisitos{
@@ -142,6 +142,19 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 @media(max-width:560px){.pie-inner{flex-direction:column;align-items:flex-start}.pie-texto{text-align:left}}
 :focus-visible{outline:3px solid var(--milpa);outline-offset:2px}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
+.req ul{list-style:none;margin:0 0 1rem;border:1px solid var(--linea);border-radius:11px;overflow:hidden}
+.req li+li{border-top:1px solid #EFEADD}
+.req label{display:flex;gap:.75rem;align-items:center;padding:.55rem .9rem;min-height:46px;font-size:.94rem;line-height:1.35;cursor:pointer}
+.req input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+.req input:checked+span{color:#59645E;text-decoration:line-through}
+.req-nota{font-size:.94rem;color:var(--tinta-suave);margin:.9rem 0 .2rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -189,6 +202,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -225,10 +239,10 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <h2 id="t-opciones">Elige tu opción de titulación</h2>
     <div class="regla" aria-hidden="true"></div>
   </div>
-  <p class="seccion-nota">Toca una opción para desplegar sus requisitos y formatos. Cada formato se abre como una copia tuya para llenar; el documento original queda intacto.</p>
+  <p class="seccion-nota">Toca una opción para ver qué entregar. Puedes ir palomeando lo que ya tienes: se guarda en este teléfono. Cada formato se abre como una copia tuya para llenar.</p>
 
   <!-- ░░ Opción 1: Tesis individual ░░ -->
-  <details class="opcion" open>
+  <details class="opcion">
     <summary>
       <span class="num-op">1</span>
       Tesis individual
@@ -236,10 +250,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     </summary>
     <div class="opcion-cuerpo">
       <a class="requisitos" href="https://drive.google.com/file/d/1e6KBjsWkLSLVQZTTDZ2eCbiIp-eUaOsf/view" target="_blank" rel="noopener">
-        <span aria-hidden="true">📋</span> Requisitos para obtención de grado · PDF
+        <span aria-hidden="true">📋</span> Requisitos oficiales · PDF
         <span class="flecha" aria-hidden="true">↗</span>
       </a>
-      <p class="sub-rotulo">Formatos a entregar</p>
+      
+      <div class="req"><p class="sub-rotulo">1 · Para pedirla al Consejo Interno</p><ul><li><label><input type="checkbox" data-r="t1-a-0"><span>Solicitud de opción de titulación</span></label></li><li><label><input type="checkbox" data-r="t1-a-1"><span>Solicitud de director y asesores</span></label></li><li><label><input type="checkbox" data-r="t1-a-2"><span>Carta de aceptación de director y asesores</span></label></li><li><label><input type="checkbox" data-r="t1-a-3"><span>Solicitud de registro de título</span></label></li><li><label><input type="checkbox" data-r="t1-a-4"><span>Resumen</span></label></li></ul>
+      <p class="sub-rotulo">2 · Al terminar la tesis</p><ul><li><label><input type="checkbox" data-r="t1-b-0"><span>Solicitud de continuación y liberación de trámites</span></label></li><li><label><input type="checkbox" data-r="t1-b-1"><span>Acuerdo de aprobación firmado por la Secretaría Académica</span></label></li><li><label><input type="checkbox" data-r="t1-b-2"><span>Tesis en PDF con la firma del director y los asesores</span></label></li><li><label><input type="checkbox" data-r="t1-b-3"><span>Votos aprobatorios</span></label></li><li><label><input type="checkbox" data-r="t1-b-4"><span>Formato F-62-13 sellado por Biblioteca Central</span></label></li><li><label><input type="checkbox" data-r="t1-b-5"><span>Constancia de servicio social</span></label></li><li><label><input type="checkbox" data-r="t1-b-6"><span>Constancia de liberación de créditos extracurriculares</span></label></li><li><label><input type="checkbox" data-r="t1-b-7"><span>Carta de no adeudo</span></label></li></ul></div>
+      <p class="sub-rotulo">Formatos para llenar</p>
       <ol class="formatos">
         <li><a href="https://docs.google.com/document/d/19ckQEt2GqYIqZ8yp_hNEwIs3Xh094ury/copy" target="_blank" rel="noopener"><span class="paso-n">1</span><span class="f-nom">Solicitud de opción de titulación</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
         <li><a href="https://docs.google.com/document/d/1wn_5R9N-4xKj3r6BULe2ux8UmmG-K15N/copy" target="_blank" rel="noopener"><span class="paso-n">2</span><span class="f-nom">Solicitud de asignación de director y asesores</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
@@ -260,10 +277,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     </summary>
     <div class="opcion-cuerpo">
       <a class="requisitos" href="https://drive.google.com/file/d/1tOgvyem7xOQHCLRShT2GS1ZWLwayDWVb/view" target="_blank" rel="noopener">
-        <span aria-hidden="true">📋</span> Requisitos para obtención de grado · PDF
+        <span aria-hidden="true">📋</span> Requisitos oficiales · PDF
         <span class="flecha" aria-hidden="true">↗</span>
       </a>
-      <p class="sub-rotulo">Formatos a entregar</p>
+      <p class="req-nota">Cada integrante entrega lo suyo.</p>
+      <div class="req"><p class="sub-rotulo">1 · Para pedirla al Consejo Interno</p><ul><li><label><input type="checkbox" data-r="t2-a-0"><span>Solicitud de opción de titulación</span></label></li><li><label><input type="checkbox" data-r="t2-a-1"><span>Solicitud de director y asesores</span></label></li><li><label><input type="checkbox" data-r="t2-a-2"><span>Carta de aceptación de director y asesores</span></label></li><li><label><input type="checkbox" data-r="t2-a-3"><span>Solicitud de registro de título</span></label></li><li><label><input type="checkbox" data-r="t2-a-4"><span>Resumen</span></label></li></ul>
+      <p class="sub-rotulo">2 · Al terminar la tesis</p><ul><li><label><input type="checkbox" data-r="t2-b-0"><span>Solicitud de continuación y liberación de trámites</span></label></li><li><label><input type="checkbox" data-r="t2-b-1"><span>Acuerdo de aprobación firmado por la Secretaría Académica</span></label></li><li><label><input type="checkbox" data-r="t2-b-2"><span>Tesis en PDF con la firma del director y los asesores</span></label></li><li><label><input type="checkbox" data-r="t2-b-3"><span>Votos aprobatorios</span></label></li><li><label><input type="checkbox" data-r="t2-b-4"><span>Formato F-62-13 sellado por Biblioteca Central</span></label></li><li><label><input type="checkbox" data-r="t2-b-5"><span>Constancia de servicio social</span></label></li><li><label><input type="checkbox" data-r="t2-b-6"><span>Constancia de liberación de créditos extracurriculares</span></label></li><li><label><input type="checkbox" data-r="t2-b-7"><span>Carta de no adeudo</span></label></li></ul></div>
+      <p class="sub-rotulo">Formatos para llenar</p>
       <ol class="formatos">
         <li><a href="https://docs.google.com/document/d/109pIL5n28lVFmPobg6K0S-yf7wtgJLho/copy" target="_blank" rel="noopener"><span class="paso-n">1</span><span class="f-nom">Solicitud de opción de titulación por tesis colectiva</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
         <li><a href="https://docs.google.com/document/d/1rSXTnEI6FJj_KXjHYZfSaSoO3-A597vG/copy" target="_blank" rel="noopener"><span class="paso-n">2</span><span class="f-nom">Solicitud de asignación de director y asesores</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
@@ -284,10 +304,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     </summary>
     <div class="opcion-cuerpo">
       <a class="requisitos" href="https://drive.google.com/file/d/1_zasampKsmeZK1UOerWcop7N6hyDBKEx/view" target="_blank" rel="noopener">
-        <span aria-hidden="true">📋</span> Requisitos para obtención de grado · PDF
+        <span aria-hidden="true">📋</span> Requisitos oficiales · PDF
         <span class="flecha" aria-hidden="true">↗</span>
       </a>
-      <p class="sub-rotulo">Formatos a entregar</p>
+      <p class="req-nota"><strong>Para quién:</strong> plan de estudios completo, promedio de 9.0 o más, ninguna materia reprobada y el número de inscripciones que marca el plan.</p>
+      <div class="req"><p class="sub-rotulo">1 · Para pedirla al Consejo Interno</p><ul><li><label><input type="checkbox" data-r="t3-a-0"><span>Solicitud de opción de titulación por promedio</span></label></li></ul>
+      <p class="sub-rotulo">2 · Cuando la aprueben</p><ul><li><label><input type="checkbox" data-r="t3-b-0"><span>Solicitud de continuación y liberación de trámites</span></label></li><li><label><input type="checkbox" data-r="t3-b-1"><span>Acuerdo de aprobación firmado por la Secretaría Académica</span></label></li><li><label><input type="checkbox" data-r="t3-b-2"><span>Constancia de liberación de servicio social</span></label></li><li><label><input type="checkbox" data-r="t3-b-3"><span>Constancia de liberación de créditos extracurriculares</span></label></li><li><label><input type="checkbox" data-r="t3-b-4"><span>Carta de no adeudo</span></label></li></ul></div>
+      <p class="sub-rotulo">Formatos para llenar</p>
       <ol class="formatos">
         <li><a href="https://docs.google.com/document/d/1u4WS-2yBRJG-K44bgYtQxOyrX4yV4ZeN/copy" target="_blank" rel="noopener"><span class="paso-n">1</span><span class="f-nom">Solicitud de opción de titulación por promedio</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
         <li><a href="https://docs.google.com/document/d/1i80rrKrP-Db9FqzJ35IUD-fvOwADoNoK/copy" target="_blank" rel="noopener"><span class="paso-n">2</span><span class="f-nom">Solicitud de continuación y liberación de trámites</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
@@ -304,10 +327,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     </summary>
     <div class="opcion-cuerpo">
       <a class="requisitos" href="https://drive.google.com/file/d/1SGpYTAUYgEAw0xPWSqL0FO1r9aTUkl42/view" target="_blank" rel="noopener">
-        <span aria-hidden="true">📋</span> Requisitos para obtención de grado · PDF
+        <span aria-hidden="true">📋</span> Requisitos oficiales · PDF
         <span class="flecha" aria-hidden="true">↗</span>
       </a>
-      <p class="sub-rotulo">Formatos a entregar</p>
+      
+      <div class="req"><p class="sub-rotulo">1 · Para pedirla al Consejo Interno</p><ul><li><label><input type="checkbox" data-r="t4-a-0"><span>Solicitud de opción por cursos y diplomados</span></label></li><li><label><input type="checkbox" data-r="t4-a-1"><span>Programa del curso o diplomado: contenidos, horas totales y criterios de evaluación</span></label></li></ul>
+      <p class="sub-rotulo">2 · Al terminar el curso o diplomado</p><ul><li><label><input type="checkbox" data-r="t4-b-0"><span>Solicitud de continuación y liberación de trámites</span></label></li><li><label><input type="checkbox" data-r="t4-b-1"><span>Acuerdo de aprobación firmado por la Secretaría Académica</span></label></li><li><label><input type="checkbox" data-r="t4-b-2"><span>Constancia de terminación con horas totales y calificación</span></label></li><li><label><input type="checkbox" data-r="t4-b-3"><span>Constancia de servicio social</span></label></li><li><label><input type="checkbox" data-r="t4-b-4"><span>Constancia de liberación de créditos extracurriculares</span></label></li><li><label><input type="checkbox" data-r="t4-b-5"><span>Carta de no adeudo</span></label></li></ul></div>
+      <p class="sub-rotulo">Formatos para llenar</p>
       <ol class="formatos">
         <li><a href="https://docs.google.com/document/d/1FSmFL6HCDOjzBGsRj00AMUo4bK_57RO5/copy" target="_blank" rel="noopener"><span class="paso-n">1</span><span class="f-nom">Solicitud de opción por cursos y diplomados</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
         <li><a href="https://docs.google.com/document/d/1bvnlQg7IZ57JpSH61O67N4UY_J6Rgppy/copy" target="_blank" rel="noopener"><span class="paso-n">2</span><span class="f-nom">Solicitud de continuación y liberación de trámites</span><span class="ins">Formato</span><span class="flecha" aria-hidden="true">↗</span></a></li>
@@ -359,6 +385,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
   </div>
 </div>
 
+</main>
+
 <footer>
   <div class="pie-inner">
     <img id="pieLogo" width="145" height="60" alt="Logo PAS">
@@ -381,5 +409,10 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
   <a href="bolsa.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>Trabajo</a>
 </nav>
 <script>(function(){var p=document.getElementById("pieLogo"),c=document.querySelector(".logo-link img");if(p&&c)p.src=c.src;})();</script>
+<script>
+/* Lista de avance: se queda solo en este teléfono. */
+(function(){var K="pas.titulacion",g={};try{g=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+document.querySelectorAll("[data-r]").forEach(function(c){c.checked=!!g[c.dataset.r];c.addEventListener("change",function(){if(c.checked)g[c.dataset.r]=1;else delete g[c.dataset.r];try{localStorage.setItem(K,JSON.stringify(g));}catch(e){}});});})();
+</script>
 </body>
 </html>

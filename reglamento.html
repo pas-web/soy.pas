@@ -112,6 +112,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
 .pie-texto{font-size:.86rem;color:var(--tinta-suave);line-height:1.5;text-align:right}
 @media(max-width:680px){.pie-texto{text-align:left}}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -122,6 +129,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   .nav-pas svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
 @media print{.nav-pas{display:none}}
+.temas a,.indice a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:680px){
   .topbar{position:static}
   .volver{display:inline-flex;align-items:center;min-height:44px}
@@ -158,6 +166,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -363,7 +372,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
         <li>Además, la Universidad gestiona que sus alumnos puedan incorporarse a programas de becas nacionales e internacionales. <span class="ref">Art. 131 · Cap. X</span></li>
         <li>Las becas pueden cubrir total o parcialmente la inscripción y la colegiatura. <span class="ref">Art. 133 · Cap. X</span></li>
       </ul>
-      <p class="aparte"><strong>En el sitio:</strong> revisa la sección de <a href="https://sites.google.com/view/licenciatura-en-produccion-agr/inicio/becas" style="color:var(--teal);font-weight:600">Becas</a> del menú Procedimientos para las convocatorias vigentes.</p>
+      <p class="aparte"><strong>En el sitio:</strong> revisa la sección de <a href="becas.html" style="color:var(--teal);font-weight:600">Becas</a> para saber cuáles hay y dónde se piden.</p>
     </div>
   </details>
 
@@ -374,6 +383,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     <strong>Esta página es una guía de consulta, no sustituye al documento oficial.</strong> Los resúmenes están escritos en lenguaje llano y pueden omitir matices. Ante cualquier duda o diferencia, consulta el <a href="reglamento-estudiantes-uaq.pdf" download>PDF completo del Reglamento de Estudiantes de la UAQ</a> o acude a la Coordinación de la Licenciatura.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">

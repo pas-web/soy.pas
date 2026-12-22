@@ -154,6 +154,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 :focus-visible{outline:3px solid var(--azul-pas);outline-offset:2px}
 
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -200,6 +207,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -247,7 +255,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
       <p class="abrir">Abrir ↗</p>
     </a>
     <a class="recurso" href="https://docs.google.com/document/d/1ysklkEI3vA9vx-z9xp4N8h9JA74o9tbLY5JY5X54t_Q/copy" target="_blank" rel="noopener" style="border-color:var(--milpa)">
-      <p class="tipo" style="color:var(--milpa)">Plantilla editable · Google Docs</p>
+      <p class="tipo" style="color:#1E6E38">Plantilla editable · Google Docs</p>
       <h3>Plantilla de CV</h3>
       <p>Un clic crea tu propia copia editable, con estructura pensada para perfiles PAS. Llénala desde el celular y descárgala en PDF cuando vayas a postularte.</p>
       <p class="abrir">Crear mi copia ↗</p>
@@ -353,6 +361,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <strong>¿Quieres compartir tu experiencia con la comunidad PAS?</strong> Escribe a la coordinación de la licenciatura: los conversatorios con egresad@s se nutren de historias como la tuya.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">

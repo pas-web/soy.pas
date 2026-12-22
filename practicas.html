@@ -159,7 +159,7 @@ h1{
   padding:.22rem .6rem;border-radius:999px;white-space:nowrap;
 }
 .obligatoria{background:#E3F2E8;color:#1E6E38}
-.opcional{background:var(--crema-2);color:#7A6B33}
+.opcional{background:var(--crema-2);color:#5F5226}
 .doc .flecha{color:var(--milpa);font-weight:700;transition:transform .18s}
 .doc:hover .flecha{transform:translateX(4px)}
 
@@ -184,6 +184,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 @media(max-width:560px){.pie-inner{flex-direction:column;align-items:flex-start}.pie-texto{text-align:left}}
 :focus-visible{outline:3px solid var(--milpa);outline-offset:2px}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -230,6 +237,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -273,7 +281,12 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <h2 id="t-antes">Antes de empezar</h2>
     <div class="regla" aria-hidden="true"></div>
   </div>
-  <p class="seccion-nota">Lee la guía completa, revisa dónde puedes hacer tus prácticas y consulta cómo va tu trámite.</p>
+  <div class="esencial">
+    <div><b>560 horas</b><span>como mínimo, con un productor, empresa u organización</span></div>
+    <div><b>3 datos</b><span>para el alta: nombre, expediente y carta de aceptación en PDF</span></div>
+    <div><b>2 evaluaciones</b><span>al terminar: la tuya y la de quien te recibió</span></div>
+  </div>
+  <p class="seccion-nota">Revisa dónde puedes hacer tus prácticas y consulta cómo va tu trámite.</p>
   <div class="recursos">
     <a class="recurso" href="https://drive.google.com/file/d/1QI3ii6EyILurefI66rlz8jqyOHLUYu-Y/view?usp=sharing" target="_blank" rel="noopener">
       <p class="tipo">Guía · PDF</p>
@@ -303,7 +316,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <div class="numero" aria-hidden="true">1</div>
     <div>
       <h3 id="t-alta">Alta</h3>
-      <p class="cuando">Al iniciar tus prácticas: reúne las cartas y llena el formulario de registro.</p>
+      <p class="cuando">Pide la carta de aceptación al lugar donde harás tus prácticas y súbela en el formulario. Necesitas entrar con una cuenta de Google.</p>
       <div class="docs">
         <a class="doc" href="https://docs.google.com/document/d/1gWWCAsZgjQjrCEI9pKz37WAzzLHNH32wImd_0MoOtxw/copy" target="_blank" rel="noopener">
           <span class="nombre">Carta de aceptación</span>
@@ -325,14 +338,18 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <div class="numero" aria-hidden="true">2</div>
     <div>
       <h3 id="t-conclusion">Conclusión</h3>
-      <p class="cuando">Al terminar tus prácticas: entrega la evaluación de tu responsable y tu autoevaluación.</p>
+      <p class="cuando">Llena tu autoevaluación y manda a quien te recibió el enlace para que te evalúe. En la tuya describes las actividades (mínimo 400 palabras) y los resultados (mínimo 200): conviene escribirlos antes.</p>
       <div class="docs">
         <a class="doc" href="https://forms.gle/qxCgtstTvEJesLyh8" target="_blank" rel="noopener">
-          <span class="nombre">Formato de evaluación</span>
+          <span class="nombre">Evaluación que llena quien te recibió</span>
           <span class="lado"><span class="insignia obligatoria">Obligatorio</span><span class="flecha" aria-hidden="true">↗</span></span>
         </a>
+        <a class="doc" href="https://wa.me/?text=Buen%20d%C3%ADa.%20Termin%C3%A9%20mis%20pr%C3%A1cticas%20profesionales%20de%20la%20Licenciatura%20en%20Producci%C3%B3n%20Agropecuaria%20Sustentable%20%28UAQ%20Campus%20Conc%C3%A1%29.%20%C2%BFMe%20apoya%20con%20esta%20evaluaci%C3%B3n%3F%20Es%20un%20formulario%20breve%3A%20https%3A//forms.gle/qxCgtstTvEJesLyh8" target="_blank" rel="noopener">
+          <span class="nombre">Enviarle la evaluación por WhatsApp</span>
+          <span class="lado"><span class="insignia opcional">Mensaje listo</span><span class="flecha" aria-hidden="true">↗</span></span>
+        </a>
         <a class="doc" href="https://docs.google.com/forms/d/e/1FAIpQLSe-m8m2s0fOZ7h1KTVZyJeoRpRcXzRigHSRrB7jaEUp5C5GhQ/viewform?usp=sf_link" target="_blank" rel="noopener">
-          <span class="nombre">Formulario de autoevaluación</span>
+          <span class="nombre">Tu autoevaluación</span>
           <span class="lado"><span class="insignia obligatoria">Obligatorio</span><span class="flecha" aria-hidden="true">↗</span></span>
         </a>
       </div>
@@ -345,6 +362,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <strong>¿Dudas con tu trámite?</strong> Revisa primero la guía y el estatus de tu solicitud; si algo no cuadra, acude con la coordinación de la licenciatura en Campus Concá.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">

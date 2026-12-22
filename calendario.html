@@ -101,7 +101,10 @@ a{color:inherit}
 .tl-item::before{content:"";position:absolute;left:-1.4rem;top:.95rem;width:12px;height:12px;border-radius:50%;background:var(--dot,#A7A9AC);border:2px solid var(--crema);box-shadow:0 0 0 1px var(--linea)}
 .tl-fechas{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
 .tl-titulo{font-weight:600}
-.tl-item.pasado{opacity:.45}
+.tl-item.pasado{opacity:.8}.tl-item.pasado .tl-titulo,.tl-item.pasado .tl-fechas{color:#59645E}
+.tl:not(.todo) .tl-extra{display:none}
+.tl-botones{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.tl-botones button{font:700 .92rem 'Instrument Sans',sans-serif;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:12px;min-height:48px;padding:.5rem 1.1rem;cursor:pointer}
 .tl-item.hoy-activo .tl-titulo{color:var(--teal)}
 .tl-item.hoy-activo::before{box-shadow:0 0 0 3px rgba(20,112,107,.25)}
 .tl-chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;border-radius:999px;padding:.1rem .6rem;margin-left:.5rem;vertical-align:middle}
@@ -110,7 +113,7 @@ a{color:inherit}
 
 /* ── Leyenda / filtros ── */
 .leyenda{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.45rem}
-.ley-chip{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:500;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:.3rem .75rem;cursor:pointer;transition:border-color .2s,box-shadow .2s;font-family:'Instrument Sans',sans-serif}
+.ley-chip{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:500;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:.3rem .8rem;min-height:40px;cursor:pointer;transition:border-color .2s,box-shadow .2s;font-family:'Instrument Sans',sans-serif}
 .ley-chip:hover{border-color:var(--teal)}
 .ley-chip[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px rgba(20,112,107,.18);font-weight:700}
 .ley-sw{width:14px;height:14px;border-radius:4px;flex:none}
@@ -166,6 +169,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
 .pie-inner img{height:44px;width:auto}
 .pie-texto{font-size:.85rem;color:var(--tinta-suave)}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -213,6 +223,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -288,6 +299,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     <strong>Ante cualquier diferencia, prevalece el calendario oficial</strong> aprobado por el H. Consejo Universitario y lo que indique la coordinación de la licenciatura.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">
@@ -375,7 +388,7 @@ const HOY = hoyISO();
 /* ══ Línea de tiempo ══ */
 (function(){
   const tl = document.getElementById("timeline");
-  let proxMarcado = false;
+  let proxMarcado = false, visibles = 0;
   EVENTOS.forEach(e=>{
     const fin = e.d2||e.d1;
     const item = document.createElement("div");
@@ -388,14 +401,32 @@ const HOY = hoyISO();
     else if (!proxMarcado){ chip = '<span class="tl-chip prox">Próximo</span>'; proxMarcado = true; }
     const rango = e.d2 ? fmtCorto(e.d1)+" – "+fmtCorto(e.d2) : fmtCorto(e.d1);
     item.innerHTML = '<div class="tl-fechas">'+rango+'</div><div class="tl-titulo">'+e.t+chip+'</div>';
+    // A la vista: lo que corre y las seis fechas que siguen. El resto, con un toque.
+    if (fin < HOY || ++visibles > 6) item.classList.add("tl-extra");
     tl.appendChild(item);
+  });
+  const bot = document.createElement("div");
+  bot.className = "tl-botones";
+  bot.innerHTML = '<button type="button" id="tl-todo" aria-expanded="false">Ver todas las fechas</button><button type="button" id="tl-ics">Guardar fechas en mi calendario</button>';
+  tl.after(bot);
+  if (!tl.querySelector(".tl-extra")) document.getElementById("tl-todo").remove();
+  else document.getElementById("tl-todo").addEventListener("click", function(){
+    const t = tl.classList.toggle("todo"); this.setAttribute("aria-expanded", t); this.textContent = t ? "Ver solo lo que sigue" : "Ver todas las fechas";
+  });
+  document.getElementById("tl-ics").addEventListener("click", ()=>{
+    const c = f=>f.replace(/-/g,""), sello = new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+    const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LPAS UAQ//Fechas//ES","CALSCALE:GREGORIAN"];
+    EVENTOS.filter(e=>(e.d2||e.d1)>=HOY && !/captura/.test(e.cat)).forEach(e=>L.push("BEGIN:VEVENT","UID:pas-"+e.d1+"-"+e.cat+"@soypas","DTSTAMP:"+sello,"DTSTART;VALUE=DATE:"+c(e.d1),"DTEND;VALUE=DATE:"+c(PAS.mas(e.d2||e.d1,1)),"TRANSP:TRANSPARENT","SUMMARY:UAQ · "+e.t.replace("*","").replace(/,/g,"\\,"),"END:VEVENT"));
+    L.push("END:VCALENDAR");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}));
+    a.download = "fechas-uaq.ics"; document.body.appendChild(a); a.click(); a.remove();
   });
   const nota = document.createElement("p");
   nota.className = "seccion-nota";
   nota.style.marginTop = ".8rem";
   nota.style.fontSize = ".85rem";
   nota.textContent = "* Previa autorización del H. Consejo Académico.";
-  tl.after(nota);
+  bot.after(nota);
 })();
 
 /* ══ Leyenda con filtros ══ */

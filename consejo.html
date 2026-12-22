@@ -176,6 +176,14 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 @media(max-width:560px){.pie-inner{flex-direction:column;align-items:flex-start}.pie-texto{text-align:left}}
 :focus-visible{outline:3px solid var(--milpa);outline-offset:2px}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
+.previas>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -222,6 +230,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -250,7 +259,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 <div class="aviso">
   <div class="aviso-caja" role="note">
     <span class="icono" aria-hidden="true">⏳</span>
-    <p><strong>Fecha límite:</strong> las solicitudes se reciben hasta <strong>una semana antes</strong> de cada sesión del Consejo Interno. No se aceptan solicitudes fuera de este plazo — revisa las fechas más abajo antes de enviar la tuya.</p>
+    <p><strong>Fecha límite:</strong> las solicitudes se reciben hasta <strong>una semana antes</strong> de cada sesión del Consejo Interno. No se aceptan solicitudes fuera de este plazo — confirma la próxima fecha antes de enviar la tuya.</p>
   </div>
 </div>
 
@@ -273,17 +282,18 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <div class="paso">
       <div class="num" aria-hidden="true">3</div>
       <h3>Respeta el plazo</h3>
-      <p>Tu solicitud debe llegar antes del último día de recepción. Consulta las fechas del semestre más abajo.</p>
+      <p>Tu solicitud debe llegar antes del último día de recepción. Si no sabes cuándo es la próxima sesión, pregúntalo por correo.</p>
     </div>
   </div>
 </section>
 
 <section class="seccion" aria-labelledby="t-sesiones">
   <div class="seccion-cabeza">
-    <h2 id="t-sesiones">Sesiones del Consejo · 2026-2</h2>
+    <h2 id="t-sesiones">Sesiones del Consejo</h2>
     <div class="regla" aria-hidden="true"></div>
   </div>
-  <p class="seccion-nota">Cuatro sesiones este semestre. Tu solicitud debe llegar antes del último día de recepción de cada una.</p>
+  <p class="apunte" style="margin:0 0 1rem"><strong>Las fechas de 2027-1 aún no se publican.</strong> Pregunta la próxima sesión en <a href="mailto:consejo.licenciaturapas@gmail.com">consejo.licenciaturapas@gmail.com</a>; las solicitudes se reciben hasta una semana antes.</p>
+  <details class="previas"><summary>Ver las sesiones de 2026-2</summary>
   <div class="sesiones">
     <article class="sesion" data-deadline="2026-08-10">
       <div class="fecha-chip"><span class="dia">18</span><span class="mes">Ago</span></div>
@@ -318,6 +328,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
       </div>
     </article>
   </div>
+</details>
 </section>
 
 <section class="seccion" aria-labelledby="t-documentos">
@@ -340,6 +351,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <strong>¿No sabes si tu caso va a consejo?</strong> Escribe a <a href="mailto:consejo.licenciaturapas@gmail.com">consejo.licenciaturapas@gmail.com</a> o pregunta en la coordinación de la licenciatura antes de preparar tu solicitud.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">

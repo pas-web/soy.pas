@@ -117,7 +117,7 @@ h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,4.6vw,3.3re
 .plataforma-i{background:#E0F0EF;color:#0E544F}
 .tutorial{background:#E2EEF7;color:#1A4368}
 .formato{background:#E3F2E8;color:#1E6E38}
-.tramite{background:var(--crema-2);color:#7A6B33}
+.tramite{background:var(--crema-2);color:#5F5226}
 .doc .flecha{color:var(--milpa);font-weight:700;transition:transform .18s}
 .doc:hover .flecha{transform:translateX(4px)}
 
@@ -133,6 +133,13 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 @media(max-width:560px){.pie-inner{flex-direction:column;align-items:flex-start}.pie-texto{text-align:left}}
 :focus-visible{outline:3px solid var(--milpa);outline-offset:2px}
 
+/* contraste AA y zonas de toque */
+.e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
+.esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
+.esencial div{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--tinta-suave);line-height:1.4}
+.esencial b{display:block;font-family:'Fraunces',serif;font-size:1.35rem;color:var(--monte);line-height:1.2}
+@media(max-width:680px){.esencial{grid-template-columns:minmax(0,1fr);gap:.5rem}.esencial div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.8rem;align-items:center;border-top:1px solid var(--linea);border-left:4px solid var(--teal);padding:.65rem .9rem}.esencial b{font-size:1.15rem}}
+.apunte{background:#FFF6DC;border:1px solid #E7CF86;border-radius:11px;padding:.75rem 1rem;font-size:.9rem;color:#4F3C0B;line-height:1.5;margin-top:.7rem}
 /* ── Celular: navegación fija abajo, cabeceras compactas ── */
 .nav-pas{display:none}
 @media(max-width:680px){
@@ -179,6 +186,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <a class="volver" href="index.html">← Volver al inicio</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <div class="hero-inner">
@@ -213,6 +221,11 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <h2 id="t-proceso">El proceso, en cuatro etapas</h2>
     <div class="regla" aria-hidden="true"></div>
   </div>
+  <div class="esencial">
+    <div><b>70%</b><span>de los créditos cubiertos para poder empezar</span></div>
+    <div><b>480 horas</b><span>de servicio en total</span></div>
+    <div><b>6 meses</b><span>como mínimo y 2 años como máximo</span></div>
+  </div>
   <p class="seccion-nota">Sigue las etapas en orden. Los tutoriales en PDF de la Dirección de Vinculación explican cada paso a detalle.</p>
 
   <article class="etapa e1" aria-labelledby="t-explora">
@@ -233,7 +246,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <div class="numero" aria-hidden="true">2</div>
     <div>
       <h3 id="t-alta">Date de alta</h3>
-      <p class="cuando">Lee primero el tutorial de inicio y después registra tu solicitud en la plataforma.</p>
+      <p class="cuando">Entras con tu expediente y tu NIP. Antes, actualiza tus datos personales en la misma plataforma y ten a la mano la clave del programa. Imprime el registro en tres tantos y recaba firma y sello de la institución en los tres.</p>
       <div class="docs">
         <a class="doc" href="https://dvs.uaq.mx/docs/Servicio-social-Carta-Inicio.pdf" target="_blank" rel="noopener">
           <span class="nombre">Tutorial de inicio del servicio social</span>
@@ -265,7 +278,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <div class="numero" aria-hidden="true">4</div>
     <div>
       <h3 id="t-final">Finalización</h3>
-      <p class="cuando">Al concluir: lee el tutorial de finalización, entrega el reporte final y el formato de acreditación, responde la encuesta y paga tu constancia.</p>
+      <p class="cuando">Al concluir: quien dirige el programa llena y firma la acreditación; el reporte final lo redactas tú, en dos tantos. Entrega ambos con tu formato de alta (F-17-08) y el recibo pagado.</p>
       <div class="docs">
         <a class="doc" href="https://dvs.uaq.mx/docs/Servicio-social-Carta-Acreditar.pdf" target="_blank" rel="noopener">
           <span class="nombre">Tutorial de finalización del servicio social</span>
@@ -288,6 +301,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
           <span class="lado"><span class="insignia tramite">Pago</span><span class="flecha" aria-hidden="true">↗</span></span>
         </a>
       </div>
+      <p class="apunte"><strong>¿El recibo dice «verificar el periodo de inscripción»?</strong> La UAQ lo renueva cada semestre. Pide el vigente a <a href="mailto:ss.pas.fcn.conca@uaq.mx">ss.pas.fcn.conca@uaq.mx</a>.</p>
     </div>
   </article>
 </section>
@@ -297,6 +311,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
     <strong>¿Dudas con tu servicio social?</strong> Escribe a <a href="mailto:ss.pas.fcn.conca@uaq.mx">ss.pas.fcn.conca@uaq.mx</a> o acude con la coordinación de la licenciatura en Campus Concá.
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="pie-inner">
