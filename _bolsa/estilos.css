@@ -317,3 +317,14 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   .nav-bolsa,.filtros,.v-pie .v-btn,.hero-ondas{display:none}
   .aparece{opacity:1;transform:none}
 }
+
+/* ── Celular: navegación fija abajo, cabeceras compactas ── */
+.nav-pas{display:none}
+@media(max-width:680px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .nav-pas{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #D9D2C0;box-shadow:0 -6px 18px rgba(14,59,46,.09);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom))}
+  .nav-pas a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:54px;border-radius:12px;font:600 .72rem/1.1 'Instrument Sans',system-ui,sans-serif;color:#4A5A53;text-decoration:none}
+  .nav-pas a[aria-current]{background:#E3F1EE;color:#14706B}
+  .nav-pas svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+@media print{.nav-pas{display:none}}

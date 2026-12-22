@@ -577,6 +577,14 @@ PLANTILLA = """<!DOCTYPE html>
   <p class="aviso-analitica">Este sitio mide de forma anónima qué páginas se consultan y en qué se hace clic, con el único fin de mejorar su contenido. No se recopila información que identifique a las personas. Las oportunidades que guardas se quedan solo en tu teléfono.</p>
 </footer>
 
+<nav class="nav-pas" aria-label="Navegación rápida">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Inicio</a>
+  <a href="horarios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Horario</a>
+  <a href="calendario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Fechas</a>
+  <a href="index.html#tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v5h4M9 12h7M9 16h7"/></svg>Trámites</a>
+  <a href="bolsa.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>Trabajo</a>
+</nav>
+
 <script>
 {js}
 </script>
