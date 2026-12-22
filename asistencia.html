@@ -24,6 +24,13 @@
     suyo, así los registros de 2026-2 se siguen consultando completos.
   · Los días sin clases del calendario oficial UAQ vienen en horario.js y
     no cuentan como clases sin registro. La coordinación puede sumar más.
+  · Cambio de horario: si el grupo y el profesor se pusieron de acuerdo,
+    «¿Diste clase en otro horario?» registra la clase hoy, a la hora
+    real, y anota en «tema» a cuál del horario sustituye (o que es extra).
+    Con esa nota la coordinación ve la original como «Cambiada» y la
+    cuenta como dada. No requiere cambios en el servidor.
+  · Práctica: asistencia?practica corre completa en el teléfono, sin tocar
+    el servidor y con sus datos aparte, para ensayar sin que nada cuente.
   · Quien avisó una ausencia puede arrepentirse con «Sí daré la clase».
   · Sin API_URL la página corre en MODO PRUEBA: todo se guarda en el
     navegador de quien la usa y las claves de prueba van en este
@@ -104,7 +111,7 @@ h3{font-family:'Fraunces',serif;font-weight:700;font-size:1.08rem;color:var(--mo
 .campo{display:block;margin-top:.9rem}
 .campo>span{display:block;font-weight:700;font-size:.9rem;margin-bottom:.3rem}
 .campo small{display:block;font-weight:400;color:var(--tinta-suave);font-size:.82rem}
-input[type=text],input[type=password],input[type=number],input[type=date],input[type=month],select,textarea{
+input[type=text],input[type=password],input[type=number],input[type=date],input[type=month],input[type=time],select,textarea{
   width:100%;font:inherit;font-size:1rem;padding:.7rem .8rem;border:1px solid #BFB79F;border-radius:10px;background:#fff;color:var(--tinta);min-height:48px}
 textarea{min-height:80px;resize:vertical}
 input[type=file]{font:inherit;font-size:.9rem;max-width:100%}
@@ -159,6 +166,12 @@ input[type=file]{font:inherit;font-size:.9rem;max-width:100%}
 .mini-barra{display:inline-block;width:90px;height:10px;border-radius:5px;background:#F1ECDF;overflow:hidden;vertical-align:middle;margin-right:.3rem}
 .mini-barra span{display:block;height:100%;background:#2E7D46}.mini-barra span.baja{background:var(--rojo)}
 b.rojo{color:var(--rojo)}
+
+.estado.movida{background:#DCEFEC;color:#0E443F}
+.mas{margin:1rem 0 0}.mas summary{font:700 .98rem 'Instrument Sans',sans-serif;color:var(--teal);min-height:44px;display:flex;align-items:center}.mas summary::before{content:'+';font-size:1.3rem;margin-right:.5rem}.mas[open] summary::before{content:'−'}
+.ayuda{margin-top:1rem}.ayuda summary{min-height:32px}.ayuda ol{padding-left:1.3rem;margin-bottom:.7rem}.ayuda li{margin-bottom:.35rem}.ayuda p{margin-top:.45rem;font-size:.95rem}.ayuda a{color:var(--teal);font-weight:700}
+.clase.otro{border:2px solid var(--teal);border-left-width:5px}
+.boton.otro-abre{width:100%;margin:.2rem 0 .4rem}
 
 /* Avisar */
 .marca{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem .2rem;border-bottom:1px solid #EFEADD;cursor:pointer}
@@ -285,7 +298,7 @@ td.alerta{color:var(--rojo);font-weight:700}
 /* Semáforo: color y además letra, para quien no distingue colores */
 .e-tiempo{background:#2E7D46;color:#fff}.e-retraso{background:#EBC351;color:#3D2E00}.e-tarde{background:#DD8A45;color:#371800}
 .e-fuera{background:#7A5C9A;color:#fff}.e-validada{background:#5B7885;color:#fff}.e-avisada{background:#1D4D77;color:#fff}
-.e-sin{background:#A2412B;color:#fff}.e-prox{background:#fff;border:1.5px dashed #BFB79F}
+.e-sin{background:#A2412B;color:#fff}.e-movida{background:#0B6E7C;color:#fff}.e-prox{background:#fff;border:1.5px dashed #BFB79F}
 .sq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;border:none;font:700 .74rem/1 'Instrument Sans',sans-serif;margin:1px;padding:0;vertical-align:middle;flex:none}
 button.sq{cursor:pointer}
 button.sq[aria-pressed="true"]{outline:3px solid var(--tinta);outline-offset:1px}
@@ -638,12 +651,14 @@ const hhmm = m => Math.floor(m/60) + ':' + String(m%60).padStart(2,'0');
 const may = t => t.charAt(0).toUpperCase() + t.slice(1);
 const largo = s => may(fechaDe(s).toLocaleDateString('es-MX', {weekday:'long', day:'numeric', month:'long'}));
 const corto = s => fechaDe(s).toLocaleDateString('es-MX', {weekday:'short', day:'numeric', month:'short'});
-const guarda = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-                 set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch(e){} } };
-const sesion = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
-                 set(k,v){ try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); } catch(e){} } };
+/* En la práctica todo se guarda con otro nombre: no se mezcla con la sesión ni los registros reales. */
+const PRACTICA = /[?&]practica\b/.test(location.search), PRE = PRACTICA ? 'practica.' : '';
+const guarda = { get(k){ try { return localStorage.getItem(PRE + k); } catch(e){ return null; } },
+                 set(k,v){ try { v == null ? localStorage.removeItem(PRE + k) : localStorage.setItem(PRE + k,v); } catch(e){} } };
+const sesion = { get(k){ try { return sessionStorage.getItem(PRE + k); } catch(e){ return null; } },
+                 set(k,v){ try { v == null ? sessionStorage.removeItem(PRE + k) : sessionStorage.setItem(PRE + k,v); } catch(e){} } };
 
-const DEMO = !API_URL;
+const DEMO = !API_URL || PRACTICA;
 const simulado = () => { const v = DEMO ? guarda.get('pasAsis.sim') : null; return v && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? v : null; };
 function hoy(){ const v = simulado(); return v ? v.slice(0,10) : iso(new Date()); }
 function ahoraMin(){ const v = simulado(); if (v) return mins(v.slice(11,16)); const d = new Date(); return d.getHours()*60 + d.getMinutes(); }
@@ -716,15 +731,16 @@ function soltarBoton(boton){ boton.disabled = false; boton.textContent = boton.d
 /* ════════ ENTRADA DEL PROFESOR ════════ */
 function entrada(titulo){
   main.innerHTML = `
-    <div class="encabezado"><div><h2>${titulo}</h2><p class="sub">Entra con tu nombre y tu clave de profesor.</p></div></div>
+    <div class="encabezado"><div><h2>${titulo}</h2><p class="sub">${PRACTICA ? 'Elige tu nombre y entra: en la práctica la clave ya está puesta.' : 'Entra con tu nombre y tu clave de profesor.'}</p></div></div>
     <form class="caja angosta" id="fEntrar" autocomplete="off">
       <label class="campo" style="margin-top:0"><span>¿Quién eres?</span>
         <select id="eProf" required><option value="">Elige tu nombre</option>${profesDe(PAS.vigente(hoy())).map(p => `<option${p === prof ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
       <label class="campo"><span>Clave de profesor</span>
-        <input type="password" id="eClave" inputmode="numeric" autocomplete="off" required></label>
+        <input type="password" id="eClave" inputmode="numeric" autocomplete="off" required${PRACTICA ? ' value="0000"' : ''}></label>
       <label class="recordar"><input type="checkbox" id="eRecordar" checked> Recordarme en este teléfono</label>
       <div id="eAviso"></div>
       <button class="boton ancho">Entrar</button>
+      ${DEMO ? '' : '<p class="leyenda">¿Primera vez? <a href="?practica" style="color:var(--teal);font-weight:700">Practica sin que cuente</a>.</p>'}
     </form>`;
   $('#fEntrar').addEventListener('submit', async e => {
     e.preventDefault();
@@ -824,6 +840,63 @@ function cargarGrupo(sem){
   }
   return gruposVuelo[sem];
 }
+/* Cambio de horario: la clase se registra hoy, a la hora real. La nota viaja en «tema»;
+   el servidor la guarda tal cual y la coordinación la lee con esta misma expresión. */
+const RE_CAMBIO = /^Cambio de horario: sustituye la del (\d{4}-\d{2}-\d{2}) a las (\d{1,2}:\d{2})/;
+const notaCambio = (fecha, ini) => `Cambio de horario: sustituye la del ${fecha} a las ${ini}`;
+const NOTA_EXTRA = 'Clase extra, fuera del horario';
+const VENTANA = 14;               // días hacia atrás y hacia adelante que se ofrecen
+let otro = null;                  // {k:'sem|cod', orig:id, 'extra' o '', ini, fin}
+const cambios = () => { try { return JSON.parse(guarda.get('pasAsis.cambios')) || []; } catch(e){ return []; } };
+const cambioDe = id => cambios().find(x => x.orig === id && x.prof === prof);
+function misMaterias(){
+  const c = PAS.vigente(hoy());
+  return semsDe(c).flatMap(sem => c.sem[sem].filter(x => x.p === prof).map(x => ({k:sem + '|' + x.cod, sem, cod:x.cod, materia:x.m, s:x.s})));
+}
+function sesionesDe(k){
+  const l = [];
+  for (let i = -VENTANA; i <= VENTANA; i++) l.push(...clasesDe(mas(hoy(), i)).filter(c => c.prof === prof && c.sem + '|' + c.cod === k));
+  return l;
+}
+function duraOtro(){
+  const o = otro && sesionesDe(otro.k).find(c => c.id === otro.orig), m = otro && misMaterias().find(x => x.k === otro.k);
+  return o ? mins(o.fin) - mins(o.ini) : m && m.s[0] ? mins(m.s[0][2]) - mins(m.s[0][1]) : 60;
+}
+function abreOtro(){
+  const ms = misMaterias();
+  otro = {k: ms.length === 1 ? ms[0].k : '', orig:'', ini:'', fin:''};
+  const m = Math.round(ahoraMin() / 30) * 30;
+  otro.ini = hhmm(m); otro.fin = hhmm(Math.min(m + duraOtro(), 23 * 60 + 59));
+  abierta = 'otro';
+}
+function claseOtro(){
+  const m = otro && misMaterias().find(x => x.k === otro.k); if (!m) return null;
+  return {fecha:hoy(), sem:m.sem, cod:m.cod, materia:m.materia, prof, ini:otro.ini, fin:otro.fin, id:[hoy(), m.sem, m.cod, otro.ini].join('|')};
+}
+function choqueOtro(){
+  const c = claseOtro(); if (!c || !c.ini || !c.fin) return '';
+  const x = clasesDe(c.fecha).find(y => y.sem === c.sem && y.id !== otro.orig && mins(y.ini) < mins(c.fin) && mins(c.ini) < mins(y.fin));
+  return x ? `A esa hora el semestre ${c.sem} tiene ${x.materia} en el horario (${x.ini} a ${x.fin}). Puedes seguir si ya lo acordaron.` : '';
+}
+function cajaOtro(r, listo){
+  const c = claseOtro(), h5 = t => t.padStart(5, '0');
+  const lista = otro.k ? sesionesDe(otro.k).filter(x => !r.asist.some(a => a.id === x.id) && !cambioDe(x.id)) : [];
+  return `<article class="clase otro${c ? ' s' + c.sem : ''}" id="cajaOtro">
+    <div class="mat">Clase en otro día u horario</div>
+    <p class="sub">Se registra con la fecha de hoy, ${esc(largo(hoy()).toLowerCase())}, y con el mismo pase de lista.</p>
+    <label class="campo"><span>¿Qué materia diste?</span><select id="oMat"><option value="">Elige la materia</option>${misMaterias().map(m =>
+      `<option value="${esc(m.k)}"${m.k === otro.k ? ' selected' : ''}>${esc(m.materia)} · semestre ${m.sem}</option>`).join('')}</select></label>
+    ${c ? `<label class="campo"><span>¿A cuál clase del horario sustituye?</span><select id="oOrig"><option value="">Elige la clase</option>${lista.map(x =>
+      `<option value="${esc(x.id)}"${x.id === otro.orig ? ' selected' : ''}>${x.fecha === hoy() ? 'La de hoy' : esc(may(corto(x.fecha)))}, ${x.ini} a ${x.fin}${r.faltas.some(y => y.id === x.id) ? ' (avisaste que no se daría)' : ''}</option>`).join('')}
+      <option value="extra"${otro.orig === 'extra' ? ' selected' : ''}>Ninguna: es una clase extra</option></select></label>
+    <div class="fila"><label class="campo"><span>Empezó a las</span><input type="time" id="oIni" value="${h5(otro.ini)}" required></label>
+      <label class="campo"><span>Termina a las</span><input type="time" id="oFin" value="${h5(otro.fin)}" required></label></div>
+    <p class="leyenda" id="oChoque" role="status">${esc(choqueOtro())}</p>
+    ${listo(c) ? formAsistencia(c) : gruposError[c.sem] ? `<div class="aviso mal" role="alert">${esc(gruposError[c.sem])}</div><p style="margin-top:.7rem"><button class="boton" data-reintenta="${esc(c.sem)}">Reintentar</button></p>`
+      : `<div class="cargando" role="status" style="margin-top:.9rem"><p>Cargando la lista del semestre ${c.sem}…</p><div class="hueso"></div></div>`}` : ''}
+    ${c && listo(c) ? '' : '<p style="margin-top:.7rem"><button type="button" class="enlace" data-abrir="">Cancelar</button></p>'}
+  </article>`;
+}
 function vistaHoy(){
   if (!clave) return entrada('Pasar asistencia');
   return conMio('hoy', 'Pasar asistencia', pintaHoy);
@@ -831,11 +904,19 @@ function vistaHoy(){
 function pintaHoy(r){
   const f = hoy(), ahora = ahoraMin();
   const clases = clasesDe(f).filter(c => c.prof === prof);
-  const cAb = clases.find(c => c.id === abierta);
-  if (cAb && paseDe !== abierta) { pase = {}; paseDe = abierta; }
+  if (PRACTICA && !clases.length && !simulado()) {
+    // Si hoy no hay clases, la práctica se coloca en tu siguiente día de clases, ya empezada.
+    let c = null, d = PAS.vigente(f).desde > f ? PAS.vigente(f).desde : f;
+    for (let i = 0; i <= 60 && !c; i++) c = clasesDe(mas(d, i)).filter(x => x.prof === prof)[0] || null;
+    if (c) { guarda.set('pasAsis.sim', c.fecha + 'T' + hhmm(mins(c.ini) + 5).padStart(5, '0')); avDesde = avHasta = ''; calMes = coordMes = c.fecha.slice(0,7); calSemana = ''; return pintar(); }
+  }
+  const enOtro = abierta === 'otro' && !!otro;
+  const cAb = enOtro ? claseOtro() : clases.find(c => c.id === abierta);
+  const llave = enOtro ? 'otro|' + otro.k : abierta;
+  if (cAb && paseDe !== llave) { pase = {}; paseDe = llave; }
   // La lista del grupo: si aún no llega, la tarjeta lo dice y se completa sola.
   const listo = c => !!grupos[c.sem];
-  if (cAb && !listo(cAb) && !gruposError[cAb.sem]) cargarGrupo(cAb.sem).then(() => { if (vista === 'hoy' && abierta === cAb.id) pintaHoy(mioCopia() || r); });
+  if (cAb && !listo(cAb) && !gruposError[cAb.sem]) cargarGrupo(cAb.sem).then(() => { if (vista === 'hoy' && (enOtro ? abierta === 'otro' && otro.k === cAb.sem + '|' + cAb.cod : abierta === cAb.id)) pintaHoy(mioCopia() || r); });
   const oficial = (PAS.cicloDe(f) || {descansos:{}}).descansos[f];
   let cuerpo = oficial ? `<div class="aviso bien" style="margin:0 0 .9rem">Hoy no hay clases según el calendario oficial: ${esc(oficial.toLowerCase())}.</div>` : r.inhabil ? `<div class="aviso bien" style="margin:0 0 .9rem">La coordinación marcó hoy como día sin clases: ${esc(r.inhabil)}.</div>` : '';
   if (!clases.length) {
@@ -846,10 +927,13 @@ function pintaHoy(r){
   }
   clases.forEach(c => {
     const hecha = r.asist.find(x => x.id === c.id), falta = r.faltas.find(x => x.id === c.id);
+    const cambio = cambioDe(c.id);
     let pie;
     if (hecha) pie = `<span class="estado hecha">✓ Clase registrada${hecha.registrado ? ' a las ' + esc(hecha.registrado.slice(11)) : ''}</span>`;
     else if (falta) pie = `<span class="estado falta">Avisaste que no se dará</span>
       <button class="boton claro" data-sidare="${esc(c.id)}" data-apartado="${esc(falta.tomado_por || '')}">Sí daré la clase</button>`;
+    else if (cambio && abierta !== c.id) pie = `<span class="estado movida">⇄ Ya la diste ${cambio.fecha === f ? 'hoy' : 'el ' + esc(corto(cambio.fecha))} a las ${esc(cambio.ini)}</span>
+      ${ahora < mins(c.ini) - 15 ? '' : `<button class="enlace" data-abrir="${esc(c.id)}">También la daré ahora</button>`}`;
     else if (ahora < mins(c.ini) - 15) pie = `<span class="estado espera">Se abre a las ${hhmm(mins(c.ini) - 15)}</span>`;
     else if (abierta === c.id) pie = '';
     else pie = `<button class="boton" data-abrir="${esc(c.id)}">Pasar asistencia</button>`;
@@ -863,13 +947,37 @@ function pintaHoy(r){
         : `<div class="cargando" role="status" style="margin-top:.9rem"><p>Cargando la lista del semestre ${c.sem}…</p><div class="hueso"></div></div>`}
     </article>`;
   });
+  // Lo que ya se registró hoy fuera del horario.
+  r.asist.filter(x => !clases.some(c => c.id === x.id)).forEach(x => {
+    const [, sem, cod, ini] = x.id.split('|'), m = misMaterias().find(y => y.k === sem + '|' + cod);
+    cuerpo += `<article class="clase s${esc(sem)}"><div class="hora">${esc(ini)} · en otro horario</div><div class="mat">${esc(m ? m.materia : cod)}</div><div class="sem">Semestre ${esc(sem)}</div>
+      <div class="pie-clase"><span class="estado hecha">✓ Clase registrada${x.registrado ? ' a las ' + esc(x.registrado.slice(11)) : ''}</span></div></article>`;
+  });
+  cuerpo += enOtro ? cajaOtro(r, listo) : `<button class="boton claro otro-abre" data-otro="">¿Diste clase en otro horario? Pasa lista aquí</button>
+    <p class="leyenda" style="margin:0 0 .4rem">Sirve si cambiaste, adelantaste o repusiste una clase.</p>`;
+  if (enOtro) misMaterias().forEach(m => { if (!gruposError[m.sem]) cargarGrupo(m.sem); });
   // Por adelantado: las listas de las clases de hoy que faltan por registrar.
   [...new Set(clases.filter(c => !r.asist.some(x => x.id === c.id) && !r.faltas.some(x => x.id === c.id)).map(c => c.sem))].forEach(cargarGrupo);
   main.innerHTML = `<div class="encabezado"><div><h2>Tus clases de hoy</h2><p class="sub">${esc(largo(f))}</p></div>${quienSoy()}</div>${cuerpo}
-    <p class="leyenda">Registra la clase en sus primeros 15 minutos para que cuente a tiempo; solo se puede el mismo día. Si una clase no se dio, avísalo en <button class="enlace" data-ir="avisar">Avisar que faltaré</button>.</p>`;
+    <details class="caja ayuda"><summary>¿Cómo se pasa lista?</summary>
+      <ol><li>Toca <b>Pasar asistencia</b> en tu clase.</li><li>Todos salen como presentes: marca solo a quien faltó (F) o llegó tarde (R).</li><li>Presta tu teléfono a alguien del grupo para que escriba la clave del grupo. Listo.</li></ol>
+      <p><b>¿Cuándo?</b> El mismo día de la clase, de preferencia en los primeros 15 minutos.</p>
+      <p><b>¿No darás la clase?</b> <button class="enlace" data-ir="avisar">Avísalo aquí</button>, toma un minuto.</p>
+      <p><b>¿No tuviste señal o se te pasó?</b> Pide a la coordinación que valide la clase.</p>
+      ${PRACTICA ? '' : '<p><b>¿Quieres probar antes?</b> <a href="?practica">Practica sin que cuente</a>.</p>'}</details>`;
+  if (enOtro) {
+    const pon = (id, fn) => { const el = $(id); if (el) el.addEventListener('change', () => fn(el.value)); };
+    const choque = () => { $('#oChoque').textContent = choqueOtro(); };
+    const h = v => v ? hhmm(mins(v)) : '';
+    const ajusta = () => { if (otro.ini) { otro.fin = hhmm(Math.min(mins(otro.ini) + duraOtro(), 23 * 60 + 59)); $('#oFin').value = otro.fin.padStart(5, '0'); } choque(); };
+    pon('#oMat', v => { otro.k = v; otro.orig = ''; if (otro.ini) otro.fin = hhmm(Math.min(mins(otro.ini) + duraOtro(), 23 * 60 + 59)); pintaHoy(mioCopia() || r); $('#oMat').focus(); });
+    pon('#oOrig', v => { otro.orig = v; ajusta(); });
+    pon('#oIni', v => { otro.ini = h(v); ajusta(); });
+    pon('#oFin', v => { otro.fin = h(v); choque(); });
+  }
   const form = $('#fAsis');
   if (form) {
-    form.scrollIntoView({block:'nearest'});
+    if (!enOtro) form.scrollIntoView({block:'nearest'});
     const n = $('#aPresentes');
     form.querySelectorAll('[data-suma]').forEach(b => b.addEventListener('click', () => {
       if (n) n.value = Math.max(0, Math.min(99, (parseInt(n.value, 10) || 0) + Number(b.dataset.suma)));
@@ -885,15 +993,26 @@ function pintaHoy(r){
     resumen();
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const b = $('#aEnviar'), c = clases.find(x => x.id === abierta);
+      const b = $('#aEnviar'), c = enOtro ? claseOtro() : clases.find(x => x.id === abierta);
+      let tema = '', orig = null;
+      if (enOtro) {
+        const mal = t => aviso($('#aAviso'), t), propia = clases.some(x => x.id === c.id);
+        if (!otro.orig) return mal('Elige a cuál clase del horario sustituye, o marca que es una clase extra.');
+        if (!c.ini || !c.fin) return mal('Escribe a qué hora empezó y a qué hora termina.');
+        if (mins(c.fin) <= mins(c.ini)) return mal('La hora en que termina debe ser después de la hora en que empezó.');
+        if (propia && otro.orig !== c.id) return mal('A esa hora ya tienes esta materia en el horario. Regístrala desde su tarjeta, arriba.');
+        orig = sesionesDe(otro.k).find(x => x.id === otro.orig) || null;
+        if (!propia) tema = orig ? notaCambio(orig.fecha, orig.ini) : NOTA_EXTRA;
+      }
       const lista = (grupos[c.sem] || []).map(a => ({id:a.id, e:pase[a.id] || 'P'}));
       ocupar(b, 'Registrando…');
-      const res = await api({a:'asistencia', prof, clave, clase:c, claveGrupo:$('#aGrupo').value, presentes:n ? n.value.trim() : '', lista, tema:''});
+      const res = await api({a:'asistencia', prof, clave, clase:c, claveGrupo:$('#aGrupo').value, presentes:n ? n.value.trim() : '', lista, tema});
       if (!res.ok) { soltarBoton(b); $('#aGrupo').value = ''; return aviso($('#aAviso'), res.error); }
       // La copia del día se actualiza aquí mismo: no hace falta volver a preguntar al servidor.
       const m = mioCopia();
       if (m) { m.asist.push({id:res.id || c.id, registrado:res.registrado || ''}); mioGuardar(m); }
-      abierta = ''; pintar(); brindis('✓ Clase registrada');
+      if (tema && orig) guarda.set('pasAsis.cambios', JSON.stringify(cambios().concat({orig:orig.id, prof, fecha:c.fecha, ini:c.ini}).slice(-60)));
+      abierta = ''; otro = null; pintar(); brindis('✓ Clase registrada');
     });
   }
 }
@@ -915,7 +1034,7 @@ function formAsistencia(c){
     </div>
     <div class="paso grupo">
       <p class="paso-rot">2 · El grupo</p>
-      <label class="campo" style="margin-top:.4rem"><span>Clave del grupo <small>Pasa el teléfono a alguien del semestre ${c.sem} para que la escriba.</small></span>
+      <label class="campo" style="margin-top:.4rem"><span>Clave del grupo <small>Pasa el teléfono a alguien del semestre ${c.sem} para que la escriba.${PRACTICA ? ' <b>En la práctica es: demo</b>' : ''}</small></span>
         <input type="password" id="aGrupo" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
       <div id="aAviso"></div>
       <button class="boton ancho" id="aEnviar">Registrar la clase</button>
@@ -934,7 +1053,7 @@ function pintaAvisar(r, mensaje){
   const f = hoy();
   if (!avDesde) { avDesde = f; avHasta = f; }
   const mios = r.faltas.slice().sort((a,b) => (a.fecha + a.ini.padStart(5,'0')).localeCompare(b.fecha + b.ini.padStart(5,'0')));
-  main.innerHTML = `<div class="encabezado"><div><h2>Avisar que faltaré</h2><p class="sub">Marca las clases que no darás. Aparecerán en el calendario para que alguien más pueda aprovechar el espacio.</p></div>${quienSoy()}</div>
+  main.innerHTML = `<div class="encabezado"><div><h2>Avisar que faltaré</h2><p class="sub">Revisa las clases marcadas, elige el motivo y envía. Lo demás es opcional.</p></div>${quienSoy()}</div>
     ${mensaje ? `<div class="aviso bien" role="status" style="margin:0 0 .9rem">${esc(mensaje)}</div>` : ''}
     <form class="caja" id="fAvisar">
       <div class="fila">
@@ -943,11 +1062,13 @@ function pintaAvisar(r, mensaje){
       </div>
       <div class="campo"><span>Clases que no se darán</span><div id="vClases"></div></div>
       <label class="campo"><span>Motivo</span><select id="vMotivo" required><option value="">Elige uno</option>${MOTIVOS.map(m => `<option>${esc(m)}</option>`).join('')}</select></label>
+      <details class="mas"><summary>Agregar actividad, nota o evidencia (opcional)</summary>
       <label class="recordar" style="color:var(--tinta);font-weight:700"><input type="checkbox" id="vDeja"> Dejaré una actividad al grupo</label>
       <label class="campo" id="vEncargoCaja" hidden><span>¿Qué actividad dejas? <small>La verán la coordinación y quien quiera usar el espacio.</small></span><input type="text" id="vEncargo" maxlength="300"></label>
-      <label class="campo"><span>Nota para la coordinación <small>Opcional. Solo la ve la coordinación.</small></span><textarea id="vNota" maxlength="500"></textarea></label>
-      <label class="campo"><span>Evidencia <small>Foto o PDF, hasta 5 MB: oficio de comisión, receta, constancia. Solo la ve la coordinación.</small></span>
+      <label class="campo"><span>Nota para la coordinación <small>Solo la ve la coordinación.</small></span><textarea id="vNota" maxlength="500"></textarea></label>
+      <label class="campo"><span>Evidencia <small>Si la tienes a la mano. Foto o PDF, hasta 5 MB: oficio de comisión, receta, constancia. Solo la ve la coordinación.</small></span>
         <input type="file" id="vArchivo" accept="image/*,application/pdf"></label>
+      </details>
       ${r.correo ? `<p class="leyenda">El acuse, con la evidencia adjunta, llegará a la coordinación y a tu correo ${esc(r.correo)}.</p>`
         : `<label class="campo"><span>Tu correo <small>Ahí te llega el acuse con la evidencia adjunta; la coordinación recibe el mismo correo. Solo se pide esta vez.</small></span>
           <input type="text" id="vCorreo" inputmode="email" autocapitalize="none" autocomplete="email" value="${esc(guarda.get('pasAsis.correo') || '')}" required></label>`}
@@ -1152,12 +1273,13 @@ const EST = {
   tarde:   {n:'Muy tarde',       s:'T', d:`más de ${UMBRAL.retraso} min, todavía en hora de clase`},
   fuera:   {n:'Después de clase',s:'D', d:'registrada cuando la clase ya había terminado'},
   validada:{n:'Validada',        s:'V', d:'la coordinación la dio por buena, con nota'},
+  movida:  {n:'Cambiada',        s:'C', d:'se dio en otro día u horario, firmada por el grupo'},
   encargo: {n:'Dejó actividad',  s:'E', d:'no hubo clase: el profesor avisó y dejó una actividad al grupo'},
   avisada: {n:'Avisada',         s:'A', d:'el profesor avisó que no se daría, sin actividad'},
   sin:     {n:'Sin registro',    s:'✕', d:'ya pasó y no hay registro ni aviso'},
   prox:    {n:'Por venir',       s:'',  d:'todavía no ocurre'}
 };
-const ORDEN = ['tiempo','retraso','tarde','fuera','validada','encargo','avisada','sin'];
+const ORDEN = ['tiempo','retraso','tarde','fuera','validada','movida','encargo','avisada','sin'];
 // Patrón recurrente: a partir de cuántas actividades encargadas, o de qué porcentaje de clases no dadas.
 const RECURRENTE = {encargos:3, porcentaje:25, minimoClases:6};
 const tag = e => `<span class="tag e-${e}">${EST[e].s ? EST[e].s + ' ' : ''}${EST[e].n}</span>`;
@@ -1185,6 +1307,10 @@ async function vistaCoord(mensaje){
   if (vista !== 'coord') return;
   const f = DEMO ? hoy() : r.hoy, ahora = DEMO ? ahoraMin() : r.min;
   const asist = new Map(r.asist.map(a => [a.id, a]));
+  // Clases dadas en otro día u horario: apuntan a la del horario que sustituyen.
+  const movidas = new Map();
+  r.asist.forEach(a => { const m = RE_CAMBIO.exec(a.tema || ''); if (m) { const id = [m[1], a.sem, a.cod, m[2]].join('|'); if (!movidas.has(id)) movidas.set(id, a); } });
+  const registroDe = c => asist.get(c.id) || movidas.get(c.id);
   const faltas = new Map(r.faltas.filter(x => x.estado !== 'retirada').map(x => [x.id, x]));
   const inhab = juntaInhab(r.inhabiles);
   const ciclo = cicloMes(coordMes), SEMS = semsDe(ciclo), PROFES = profesDe(ciclo);
@@ -1199,6 +1325,7 @@ async function vistaCoord(mensaje){
       const hora = mins(a.registrado.slice(11)), d = hora - mins(c.ini);
       return d <= UMBRAL.tiempo ? 'tiempo' : d <= UMBRAL.retraso ? 'retraso' : hora <= mins(c.fin) ? 'tarde' : 'fuera';
     }
+    if (movidas.has(c.id)) return 'movida';
     if (faltas.has(c.id)) return faltas.get(c.id).encargo ? 'encargo' : 'avisada';
     return c.fecha < f || (c.fecha === f && mins(c.fin) <= ahora) ? 'sin' : 'prox';
   }
@@ -1208,9 +1335,9 @@ async function vistaCoord(mensaje){
     const dow = fechaDe(d).getDay(); if (dow === 0 || dow === 6) continue;
     dias.push(d);
     if (d < INICIO_REGISTRO || inhab.has(d)) continue;
-    clasesDe(d).forEach(c => { if (!coordSem || c.sem === coordSem) { c.e = estadoDe(c); c.a = asist.get(c.id); c.f = faltas.get(c.id); clases.push(c); } });
+    clasesDe(d).forEach(c => { if (!coordSem || c.sem === coordSem) { c.e = estadoDe(c); c.a = registroDe(c); c.f = faltas.get(c.id); clases.push(c); } });
   }
-  const vencidas = clases.filter(c => c.e !== 'prox');
+  const vencidas = clases.filter(c => c.e !== 'prox' && (c.e !== 'movida' || c.fecha <= f));
   // Lo acumulado desde que empezó el registro, para ver patrones y no solo el mes.
   const acumulado = [];
   for (let d = arranque; d <= f && d <= ciclo.hasta; d = mas(d, 1)) {
@@ -1237,6 +1364,8 @@ async function vistaCoord(mensaje){
         : `<button class="sq e-${c.e}" data-sq="${esc(c.id)}" aria-pressed="${c.id === coordSel}" title="${c.ini} ${esc(c.materia)}: ${EST[c.e].n}" aria-label="${esc(corto(d))}, ${c.ini}, ${esc(c.materia)}: ${EST[c.e].n}">${EST[c.e].s}</button>`).join('')}</td>`;
     }).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="vacio">No hay clases que mostrar en este mes.</p>';
 
+  const fueraHor = r.asist.filter(a => delMes(a) && (RE_CAMBIO.test(a.tema || '') || a.tema === NOTA_EXTRA))
+    .sort((a,b) => (b.fecha + b.ini.padStart(5,'0')).localeCompare(a.fecha + a.ini.padStart(5,'0')));
   const sinReg = vencidas.filter(c => c.e === 'sin');
   const ordenF = avisosMes.slice().sort((a,b) => (a.fecha + a.ini.padStart(5,'0')).localeCompare(b.fecha + b.ini.padStart(5,'0')));
   const registradas = vencidas.filter(c => c.a).sort((a,b) => (b.fecha + b.ini.padStart(5,'0')).localeCompare(a.fecha + a.ini.padStart(5,'0')));
@@ -1276,13 +1405,13 @@ async function vistaCoord(mensaje){
 
   // ── Pestaña Panorama: lo acumulado por profesor ──
   const filasPan = PROFES.map(p => { const l = acumulado.filter(c => c.prof === p); if (!l.length) return null;
-    const t = cuenta(l), dadas = porGrupo(t) + t.validada, no = l.length - dadas;
+    const t = cuenta(l), dadas = porGrupo(t) + t.validada + t.movida, no = l.length - dadas;
     const rec = t.encargo >= RECURRENTE.encargos || (l.length >= RECURRENTE.minimoClases && 100 * no / l.length >= RECURRENTE.porcentaje);
     return {p, n:l.length, t, dadas, no, rec}; }).filter(Boolean).sort((a,b) => b.no / b.n - a.no / a.n || b.n - a.n);
   const seg = (n, tot, cls, nom) => n ? `<span class="e-${cls}" style="width:${(100 * n / tot).toFixed(2)}%" title="${nom}: ${n}">${100 * n / tot >= 9 ? n : ''}</span>` : '';
   const pesPanorama = `<div class="caja"><h3>Del ${esc(largo(arranque).toLowerCase())} a hoy</h3>
       <p class="sub" style="margin-bottom:.8rem">De las clases que ya debieron darse, cuántas se dieron y qué pasó con las demás. Primero quienes más clases han dejado de dar.</p>
-      <ul class="leyenda-est" style="margin:0 0 1rem"><li><span class="sq e-tiempo"></span><span><b>Se dio</b> (firmada por el grupo o validada)</span></li><li><span class="sq e-encargo">E</span><span><b>Dejó actividad</b> en lugar de clase</span></li>
+      <ul class="leyenda-est" style="margin:0 0 1rem"><li><span class="sq e-tiempo"></span><span><b>Se dio</b> (firmada por el grupo, validada o en otro horario)</span></li><li><span class="sq e-encargo">E</span><span><b>Dejó actividad</b> en lugar de clase</span></li>
         <li><span class="sq e-avisada">A</span><span><b>Avisó</b>, sin actividad</span></li><li><span class="sq e-sin">✕</span><span><b>Sin registro</b> ni aviso</span></li></ul>
       ${filasPan.map(x => `<div class="pan"><div class="pan-nom"><b>${esc(x.p)}</b>${x.rec ? '<span class="tagm tarde">Patrón recurrente</span>' : ''}</div>
         <div class="pan-barra" role="img" aria-label="${x.dadas} de ${x.n} clases dadas, ${x.t.encargo} con actividad, ${x.t.avisada} avisadas, ${x.t.sin} sin registro">${seg(x.dadas, x.n, 'tiempo', 'Se dio')}${seg(x.t.encargo, x.n, 'encargo', 'Dejó actividad')}${seg(x.t.avisada, x.n, 'avisada', 'Avisó')}${seg(x.t.sin, x.n, 'sin', 'Sin registro')}</div>
@@ -1316,7 +1445,7 @@ async function vistaCoord(mensaje){
         </tbody></table></div>` : '<p class="vacio">Todavía no hay pases de lista de este grupo.</p>'}</div>`; }).join('')}`;
 
   const pesSemaforo = `<div class="cifras cinco">
-      <div class="cifra"><b>${vencidas.length}</b><span>Clases que ya debieron darse</span></div>
+      <div class="cifra"><b>${vencidas.length}</b><span>Clases que ya debieron darse${tot.movida ? ' · ' + tot.movida + ' en otro horario' : ''}</span></div>
       <div class="cifra c-tiempo"><b>${tot.tiempo}</b><span>A tiempo · ${pct(tot.tiempo, porGrupo(tot))} de las registradas</span></div>
       <div class="cifra c-retraso"><b>${tot.retraso + tot.tarde + tot.fuera}</b><span>Registradas tarde</span></div>
       <div class="cifra c-avisada"><b>${tot.avisada + tot.encargo}</b><span>No se dieron, con aviso${tot.encargo ? ' · ' + tot.encargo + ' con actividad' : ''}</span></div>
@@ -1337,8 +1466,11 @@ async function vistaCoord(mensaje){
       ${sinReg.map(c => `<tr><td>${esc(corto(c.fecha))}</td><td>${c.ini} a ${c.fin}</td><td>${c.sem}</td><td>${esc(c.materia)}</td><td>${esc(c.prof)}</td><td><button class="enlace" data-sq="${esc(c.id)}">Revisar</button></td></tr>`).join('') || '<tr><td colspan="6" class="vacio">Nada pendiente.</td></tr>'}
     </tbody></table></div></details>
     <details class="caja"><summary>Asistencias registradas (${registradas.length})</summary><div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Sem.</th><th>Materia</th><th>Profesor</th><th>Semáforo</th><th>Registrada</th><th class="n">Presentes</th><th>Tema o nota</th></tr></thead><tbody>
-      ${registradas.map(c => `<tr><td>${esc(corto(c.fecha))}</td><td>${c.ini} a ${c.fin}</td><td>${c.sem}</td><td>${esc(c.materia)}</td><td>${esc(c.prof)}</td><td>${tag(c.e)}</td><td>${esc(c.a.registrado.slice(11))}${c.e === 'validada' ? '' : ' (' + minutos(c) + ')'}</td><td class="n">${esc(c.a.presentes)}</td><td>${esc(c.a.tema || c.a.nota)}</td></tr>`).join('') || '<tr><td colspan="9" class="vacio">Sin asistencias en este mes.</td></tr>'}
-    </tbody></table></div></details>`;
+      ${registradas.map(c => `<tr><td>${esc(corto(c.fecha))}</td><td>${c.ini} a ${c.fin}</td><td>${c.sem}</td><td>${esc(c.materia)}</td><td>${esc(c.prof)}</td><td>${tag(c.e)}</td><td>${esc(c.a.registrado.slice(11))}${c.e === 'validada' || c.e === 'movida' ? '' : ' (' + minutos(c) + ')'}</td><td class="n">${esc(c.a.presentes)}</td><td>${esc(c.a.tema || c.a.nota)}</td></tr>`).join('') || '<tr><td colspan="9" class="vacio">Sin asistencias en este mes.</td></tr>'}
+    </tbody></table></div></details>
+    ${fueraHor.length ? `<details class="caja" open><summary>Clases en otro día u horario (${fueraHor.length})</summary><div class="tabla-wrap"><table><thead><tr><th>Se dio</th><th>Hora</th><th>Sem.</th><th>Materia</th><th>Profesor</th><th>Sustituye a</th><th class="n">Presentes</th></tr></thead><tbody>
+      ${fueraHor.map(a => { const m = RE_CAMBIO.exec(a.tema || ''); return `<tr><td>${esc(corto(a.fecha))}</td><td>${esc(a.ini)} a ${esc(a.fin)}</td><td>${esc(a.sem)}</td><td>${esc(a.materia)}</td><td>${esc(a.prof)}</td><td>${m ? esc(corto(m[1])) + ', ' + esc(m[2]) : 'Clase extra'}</td><td class="n">${esc(a.presentes)}</td></tr>`; }).join('')}
+    </tbody></table></div></details>` : ''}`;
   const TABS = [['semaforo','Semáforo'],['ausencias','Ausencias' + (ordenF.length ? ' (' + ordenF.length + ')' : '')],['alumnos','Alumnos'],['panorama','Panorama'],['dias','Días sin clases']];
   main.innerHTML = `<div class="encabezado"><div><h2>Coordinación</h2><p class="sub">Clases del horario contra lo registrado. Se cuentan desde el ${esc(largo(arranque).toLowerCase())}.</p></div>
       <p class="quien"><button class="enlace" data-salir-coord>Salir</button></p></div>
@@ -1378,8 +1510,9 @@ function detalleCoord(mover){
   let extra = '';
   if (c.e === 'sin') extra = `<form id="fValidar"><label class="campo"><span>Validar esta clase <small>Si la clase sí se dio pero no se pudo registrar (sin señal, teléfono descargado), escribe el porqué. Queda firmada por la coordinación.</small></span>
       <input type="text" id="vNotaCoord" maxlength="300" required></label><div id="vcAviso"></div><button class="boton ancho">Dar por buena la clase</button></form>`;
-  else if (c.a) extra = `<dl><dt>Registrada</dt><dd>${esc(c.a.registrado)}${c.e === 'validada' ? ', por la coordinación' : ', ' + minutos(c)}</dd>
-      ${c.a.presentes ? `<dt>Presentes</dt><dd>${esc(c.a.presentes)}</dd>` : ''}${nombresDe(c.id, 'F', 'Faltaron')}${nombresDe(c.id, 'R', 'Con retardo')}${c.a.tema ? `<dt>Tema</dt><dd>${esc(c.a.tema)}</dd>` : ''}${c.a.nota ? `<dt>Nota</dt><dd>${esc(c.a.nota)}</dd>` : ''}</dl>`;
+  else if (c.a) extra = `<dl><dt>Registrada</dt><dd>${esc(c.a.registrado)}${c.e === 'validada' ? ', por la coordinación' : c.e === 'movida' ? '' : ', ' + minutos(c)}</dd>
+      ${c.e === 'movida' ? `<dt>Se dio</dt><dd>${esc(largo(c.a.fecha))}, ${esc(c.a.ini)} a ${esc(c.a.fin)}</dd>` : ''}
+      ${c.a.presentes ? `<dt>Presentes</dt><dd>${esc(c.a.presentes)}</dd>` : ''}${nombresDe(c.a.id, 'F', 'Faltaron')}${nombresDe(c.a.id, 'R', 'Con retardo')}${c.a.tema && c.e !== 'movida' ? `<dt>Tema</dt><dd>${esc(c.a.tema)}</dd>` : ''}${c.a.nota ? `<dt>Nota</dt><dd>${esc(c.a.nota)}</dd>` : ''}</dl>`;
   else if (c.f) extra = `<dl><dt>Motivo</dt><dd>${esc(c.f.motivo)}</dd><dt>Actividad</dt><dd>${esc(c.f.encargo || 'No dejó actividad al grupo')}</dd>${c.f.nota ? `<dt>Nota</dt><dd>${esc(c.f.nota)}</dd>` : ''}
       <dt>Evidencia</dt><dd>${/^https:\/\//.test(c.f.evidencia) ? `<a href="${esc(c.f.evidencia)}" target="_blank" rel="noopener">Abrir ↗</a>` : esc(c.f.evidencia || 'Sin evidencia')}</dd>
       <dt>Avisó</dt><dd>${esc(c.f.avisado)}</dd><dt>Espacio</dt><dd>${c.f.tomado_por ? esc(c.f.tomado_por) + ': ' + esc(c.f.actividad) : 'Libre'}</dd></dl>`;
@@ -1398,7 +1531,7 @@ function detalleCoord(mover){
 }
 function bajarCsv(cual){
   const filas = cual === 'faltas' ? coordCtx.faltas : cual === 'lista' ? coordCtx.listaMes
-    : coordCtx.asist.map(a => { const c = coordCtx.clases.find(x => x.id === a.id); return Object.assign({}, a, {semaforo: c ? EST[c.e].n : ''}); });
+    : coordCtx.asist.map(a => { const c = coordCtx.clases.find(x => x.id === a.id); return Object.assign({}, a, {semaforo: c ? EST[c.e].n : a.tema === NOTA_EXTRA || RE_CAMBIO.test(a.tema || '') ? 'En otro horario' : ''}); });
   if (!filas.length) return alert('No hay nada que descargar en este mes.');
   const cols = Object.keys(filas[0]);
   // El apóstrofo evita que Excel lea como fórmula un texto escrito por alguien.
@@ -1418,7 +1551,8 @@ main.addEventListener('click', async e => {
   if ('salir' in d) return salir();
   if ('salirCoord' in d) { claveCoord = ''; sesion.set('pasAsis.coord', null); return pintar(); }
   if ('ir' in d) return ir(d.ir);
-  if ('abrir' in d) { abierta = d.abrir; return pintar(); }
+  if ('abrir' in d) { abierta = d.abrir; otro = null; return pintar(); }
+  if ('otro' in d) { abreOtro(); pintar(); const o = $('#cajaOtro'); if (o) o.scrollIntoView({block:'start', behavior:'smooth'}); return; }
   if ('reintenta' in d) { delete gruposError[d.reintenta]; return pintar(); }
   if ('mes' in d) { const [y,m] = calMes.split('-').map(Number); calMes = iso(new Date(y, m-1+Number(d.mes), 1)).slice(0,7); calSel = ''; return pintar(); }
   if ('sem' in d) { calSem = d.sem; calSel = ''; return pintar(); }
@@ -1457,6 +1591,11 @@ main.addEventListener('change', () => { tocado = true; });
 /* ════════ MODO PRUEBA ════════ */
 if (DEMO) {
   $('#prueba').hidden = false;
+  if (PRACTICA) {
+    $('#prueba .prueba-inner').innerHTML = '<span><strong>Estás practicando.</strong> Nada de esto cuenta, no se manda ningún correo y los estudiantes son inventados.</span><button class="enlace" id="pracNueva">Empezar de nuevo</button><a class="enlace" href="asistencia.html">Salir de la práctica</a>';
+    $('#pracNueva').addEventListener('click', () => { dbLocal.borrar(); mioOlvida(); ['pasAsis.sim','pasAsis.cambios'].forEach(k => guarda.set(k, null)); abierta = ''; otro = null; avDesde = avHasta = ''; ir('hoy'); });
+  }
+  else {
   const sim = $('#simDia'), quitar = $('#simQuitar');
   const ponSim = v => { guarda.set('pasAsis.sim', v || null); sim.value = v || ''; quitar.hidden = !v;
     calMes = coordMes = hoy().slice(0,7); calSemana = ''; avDesde = avHasta = ''; calSel = ''; coordSel = ''; abierta = ''; pintar(); };
@@ -1464,6 +1603,7 @@ if (DEMO) {
   sim.addEventListener('change', () => ponSim(sim.value));
   quitar.addEventListener('click', () => ponSim(''));
   $('#borrarPrueba').addEventListener('click', () => { if (confirm('¿Borrar todos los registros de prueba de este navegador?')) { dbLocal.borrar(); pintar(); } });
+  }
 }
 
 { const h = location.hash.slice(1); if (VISTAS.includes(h)) vista = h; }

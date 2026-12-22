@@ -12,7 +12,7 @@ Reúne en un solo lugar horarios, becas, titulación, servicio social, práctica
 | `index.html` ◆ | Portada: botón de «Mi avance», accesos rápidos y trámites |
 | `horarios.html` ◆ | Horario por día y por semana, optativas, calendario del teléfono y WhatsApp |
 | `calendario.html` ◆ | Fechas clave y calendario mes a mes |
-| `asistencia.html` ◆ | Profesores y coordinación: pase de lista, avisos y espacios libres |
+| `asistencia.html` ◆ | Profesores y coordinación: pase de lista, avisos y espacios libres; incluye pase de lista en otro día u horario |
 | `becas.html`, `practicas.html`, `servicio-social.html`, `titulacion.html`, `movilidad.html`, `horas.html` | Trámites |
 | `consejo.html`, `reglamento.html`, `salones.html` | Consejo interno y normativa |
 | `bolsa.html`, `egresados.html` | Bolsa de trabajo (se genera desde `_bolsa/`) y egresados |
