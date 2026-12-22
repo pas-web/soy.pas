@@ -7,6 +7,13 @@
     y el estado de sus prácticas. Sustituye los enlaces a las hojas abiertas.
   · Los datos vienen de un Apps Script (proyecto «Consulta de avance PAS») que
     responde un expediente a la vez y nunca manda nombres, solo iniciales.
+  · «Mi ruta» dibuja la carrera como un sendero. Lo que se abre después
+    aparece en el sendero con su semestre, pero su tarjeta sale hasta que
+    toca (ABRE): servicio social en séptimo, opción de titulación en octavo
+    y prácticas en noveno. El semestre viene de la hoja «Asistencia PAS».
+    Quien no está en esa lista (ya egresó) ve todo.
+  · Servicio social y opción de titulación no tienen registro en línea:
+    cada quien los marca y se guardan solo en su teléfono.
   · Sin medición de uso (Clarity): aquí se escribe un dato personal.
 -->
 <meta charset="UTF-8">
@@ -151,6 +158,22 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
 .espera{margin-top:1rem;color:var(--tinta-suave)}
 .quien{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
 .quien button{font:600 .92rem 'Instrument Sans',sans-serif;background:none;border:none;color:var(--teal);text-decoration:underline;min-height:44px;cursor:pointer}
+.ruta{background:linear-gradient(180deg,#14706B 0%,#0F5B52 38%,#0E3B2E 100%);border-radius:20px;overflow:hidden;margin-top:1rem;position:relative}
+.ruta svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.ruta h2{position:absolute;left:1.2rem;top:1rem;font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#FAF7F0;line-height:1.15;max-width:9.5rem;z-index:2}
+.ruta h2 small{display:block;font:600 .8rem 'Instrument Sans',sans-serif;color:#BFE3CF;margin-top:.25rem}
+.rt{font:700 14.5px 'Instrument Sans',sans-serif;fill:#fff}.rt2{font:500 12px 'Instrument Sans',sans-serif;fill:#CDE7D8}
+.paso-x{background:#FFF6DC;border:1px solid #E7CF86;border-radius:16px;padding:1.1rem 1.25rem;margin-top:1rem}
+.paso-x h2{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:#3F3309;margin-bottom:.3rem}
+.paso-x ol{list-style:none;counter-reset:p}.paso-x li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:.7rem;padding:.6rem 0;font-size:.96rem;line-height:1.45;color:#3F3309}
+.paso-x li+li{border-top:1px solid #EAD9A2}
+.paso-x li::before{content:counter(p);width:28px;height:28px;border-radius:50%;background:#8A6D1F;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.paso-x a{color:#14594F;font-weight:700;white-space:nowrap}
+.tres{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 .6rem;border:0}
+.tres button{font:600 .92rem 'Instrument Sans',sans-serif;border:1.5px solid var(--linea);background:#fff;color:var(--tinta-suave);border-radius:999px;min-height:44px;padding:.4rem 1rem;cursor:pointer}
+.tres button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.nota-t{font-size:.84rem!important}
+@media(prefers-reduced-motion:no-preference){.aqui circle.o{animation:onda 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes onda{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}}
 /* contraste AA y zonas de toque */
 .e1 .numero,.camino .ir,.item .flecha,.doc .flecha,.formatos .flecha,.sesion.proxima .fecha-chip{color:#1E6E38}
 .esencial{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:0 0 1.2rem}
@@ -204,7 +227,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3.
   <div class="hero-inner">
     <p class="eyebrow">Procedimientos · Licenciatura PAS</p>
     <h1>Mi avance</h1>
-    <p class="hero-bajada">Tus horas, tus créditos y tus prácticas, con solo escribir tu expediente.</p>
+    <p class="hero-bajada">Escribe tu expediente y mira en qué punto del camino vas, qué te falta y cuál es tu siguiente paso.</p>
   </div>
   <!-- Sotol de grabado -->
   <svg class="adorno" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -291,6 +314,78 @@ const API = "https://script.google.com/macros/s/AKfycbyETOm5vD5bNGCwwsSDYt8VFasm
     return '<div class="av"><h2>Prácticas profesionales</h2><ul class="chk">'+P.map(x=>'<li class="'+(x[1]?"si":"")+'"><span aria-hidden="true">'+(x[1]?"✓":"·")+"</span><span>"+x[0]+(x[1]?"":": pendiente")+"</span></li>").join("")+"</ul>"+
       (p.ac?'<p class="listo">✓ Tus prácticas están acreditadas.</p>':sig?'<p>Lo que sigue está en <a href="practicas.html" style="color:var(--teal);font-weight:600">Prácticas profesionales</a>.</p>':"<p>Ya entregaste todo; falta que se registre la acreditación.</p>")+"</div>";
   }
+
+  /* ── Mi ruta: desde qué semestre se abre cada cosa ── */
+  const ABRE={ss:7,op:8,pr:9};
+  const ORD=["","primer","segundo","tercer","cuarto","quinto","sexto","séptimo","octavo","noveno"];
+  const abre=(k,s)=>!s||s>=ABRE[k];
+  let exp="", mio={};
+  function leeMio(x){exp=x;try{mio=JSON.parse(lee("pas.ruta."+x))||{};}catch(e){mio={};}}
+  function ponMio(k,v){mio[k]=v;pon("pas.ruta."+exp,JSON.stringify(mio));}
+  function cuenta(a){
+    const h=a.horas?a.horas.total:0, det=a.creditos?a.creditos.det:[], s=re=>det.filter(d=>re.test(d.act)).reduce((t,d)=>t+d.v,0), c=a.creditos?a.creditos.total:0;
+    const f=[]; if(s(/ART[IÍ]ST|CULTUR/i)<1)f.push("artístico"); if(s(/DEPORT/i)<1)f.push("deportivo"); if(s(/CURSOS/i)<1)f.push("académico");
+    return {h,c,f,base:h>=META_H&&c>=META_C&&!f.length};
+  }
+  const CAM="M70 566 C 190 548 286 520 262 462 C 240 410 92 420 82 362 C 74 312 236 316 258 262 C 276 214 118 214 112 160 C 108 122 158 104 196 70";
+  function ruta(a,s){
+    const k=cuenta(a), p=a.practicas||{}, fin=k.base&&mio.ss===2&&p.ac;
+    const E=[
+      {x:262,y:462,l:"i",t:"Horas y créditos",d:num(k.h)+" h · "+num(k.c)+(k.c===1?" crédito":" créditos"),ok:k.base,ab:true},
+      {x:82,y:362,l:"d",t:"Servicio social",d:mio.ss===2?"Con constancia":abre("ss",s)?(mio.ss===1?"En curso":"Ya lo puedes empezar"):"Se abre en séptimo",ok:mio.ss===2,ab:abre("ss",s)},
+      {x:258,y:262,l:"i",t:"Opción de titulación",d:mio.op?mio.op:abre("op",s)?"Elige la tuya":"Se abre en octavo",ok:!!mio.op,ab:abre("op",s)},
+      {x:112,y:160,l:"d",t:"Prácticas",d:p.ac?"Acreditadas":p.alta?"En curso":abre("pr",s)?"Ya te puedes dar de alta":"Se abren en noveno",ok:!!p.ac,ab:abre("pr",s)||!!p.alta},
+      {x:196,y:70,l:"d",t:"Tu título",d:fin?"Reúne tus documentos":"La cumbre",ok:false,ab:!!fin,cima:1}];
+    const est=E.map(e=>{
+      const tx=e.l==="d"?e.x+24:e.x-24, an=e.l==="d"?"start":"end";
+      const c=e.ok?'<circle cx="'+e.x+'" cy="'+e.y+'" r="15" fill="#7FE0A3"/><path d="M'+(e.x-6)+" "+(e.y+1)+'l4.5 4.5 8-9" fill="none" stroke="#0E3B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+        :e.cima?'<path d="M'+e.x+" "+(e.y+8)+'v-38" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round"/><path d="M'+e.x+" "+(e.y-30)+'l30 9-30 10z" fill="#F2C14E"/>'
+        :'<circle cx="'+e.x+'" cy="'+e.y+'" r="13" fill="'+(e.ab?"#FAF7F0":"#0F5B52")+'" stroke="'+(e.ab?"#F2C14E":"#9CD4B8")+'" stroke-width="3"'+(e.ab?"":' stroke-dasharray="4 4"')+"/>";
+      return '<g>'+c+'<text class="rt" x="'+tx+'" y="'+(e.y-2)+'" text-anchor="'+an+'">'+esc(e.t)+'</text><text class="rt2" x="'+tx+'" y="'+(e.y+14)+'" text-anchor="'+an+'">'+esc(e.d)+"</text></g>";}).join("");
+    return '<div class="ruta"><h2>Mi ruta a la titulación'+(s?"<small>Vas en "+(ORD[s]||s+"°")+" semestre</small>":"")+'</h2><svg viewBox="0 0 340 600" role="img" aria-label="Sendero de la carrera. '+esc(E.map(e=>e.t+": "+(e.ok?"listo, ":"")+e.d).join(". "))+'">'+
+      '<g fill="none" stroke="#9CD4B8" opacity=".5"><circle cx="296" cy="44" r="16" stroke-width="1.6"/><path stroke-width="1.6" d="M296 18v-7M296 70v7M270 44h-7M322 44h7M278 26l-5-5M314 26l5-5M278 62l-5 5M314 62l5 5"/></g>'+
+      '<path fill="#1B7F71" opacity=".55" d="M0 196C46 150 96 110 140 104 176 98 184 62 204 66 232 72 250 128 292 138 312 143 328 150 340 146V600H0z"/>'+
+      '<path fill="#125E50" opacity=".8" d="M0 330C60 290 96 262 150 268 210 276 254 196 340 236V600H0z"/><path fill="#0D4A3A" d="M0 452C70 402 120 398 176 412 240 428 284 366 340 384V600H0z"/><path fill="#0A3327" d="M0 560C80 524 150 528 214 516 268 506 304 500 340 508V600H0z"/>'+
+      '<g fill="none" stroke="#9CD4B8" stroke-width="1.3" stroke-linecap="round" opacity=".45"><path d="M24 430l14-10M52 414l14-10M188 418l14 8M300 384l14-8M20 300l14-10M64 274l14-8M300 222l14-6M40 172l12-12M246 118l12 8"/><path d="M306 560c-1-16-2-30 0-44M306 560c-8-14-18-24-28-30M306 560c8-14 18-24 28-30M306 560c-12-6-22-10-34-10M306 560c12-6 22-10 34-10"/><path d="M26 548v-34M26 536c-7-3-11-8-13-15M26 528c7-3 11-8 13-15M26 514l-4-9M26 514l4-9"/></g>'+
+      '<path id="cam" d="'+CAM+'" fill="none" stroke="#FAF7F0" stroke-width="7" stroke-linecap="round" opacity=".28"/><path id="cam2" d="'+CAM+'" fill="none" stroke="#F2C14E" stroke-width="7" stroke-linecap="round"/>'+est+'<g class="aqui" id="aqui"></g></svg></div>';
+  }
+  /* Coloca a la persona en el sendero según su semestre y pinta lo recorrido. */
+  function camina(s){
+    const c=$("cam"),c2=$("cam2"),L=c.getTotalLength(),P=[[262,462],[82,362],[258,262],[112,160]];
+    const cerca=q=>{let m=1e9,r=0;for(let i=0;i<=200;i++){const p=c.getPointAtLength(L*i/200),d=(p.x-q[0])**2+(p.y-q[1])**2;if(d<m){m=d;r=i/200;}}return r;};
+    if(!s){c2.remove();return;}
+    const F=P.map(cerca), n=Math.min(s,10);
+    const t=n<7?.02+(F[1]-.1-.02)*(n-1)/6:n===7?F[1]:n===8?F[2]:n===9?F[3]:.97;
+    const p=c.getPointAtLength(L*t);
+    c2.style.strokeDasharray=L*t+" "+L;
+    $("aqui").innerHTML='<g transform="translate('+p.x+" "+p.y+')"><circle class="o" r="17" fill="none" stroke="#F2C14E" stroke-width="3"/><circle cy="-31" r="6.5" fill="#F2C14E" stroke="#0E3B2E" stroke-width="1.5"/><path d="M0-24v13M0-11l-6 11M0-11l6 11M0-20l-8 6M0-20l9 5v13" fill="none" stroke="#0E3B2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0-24v13M0-11l-6 11M0-11l6 11M0-20l-8 6M0-20l9 5v13" fill="none" stroke="#F2C14E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  }
+  function pasos(a,s){
+    const k=cuenta(a), p=a.practicas||{}, L=[], ir=(u,t)=>'<a href="'+u+'">'+t+" →</a>";
+    if(abre("pr",s)&&!p.ac)L.push(!p.alta?"Consigue tu carta de aceptación y date de alta en prácticas. "+ir("practicas.html","Cómo"):!p.auto?"Llena tu autoevaluación de prácticas. "+ir("practicas.html","Ir"):!p.eva?"Pide a quien te recibió que llene tu evaluación de prácticas. "+ir("practicas.html","Enviar"):"Tus prácticas están completas; pregunta por la acreditación en la coordinación.");
+    if(abre("ss",s)&&mio.ss!==2)L.push(mio.ss===1?"Termina tu servicio social y tramita la constancia: la pide titulación. "+ir("servicio-social.html","Pasos"):"Elige programa y date de alta en servicio social. Necesitas 70% de los créditos de la carrera. "+ir("servicio-social.html","Pasos"));
+    if(abre("op",s)&&!mio.op)L.push("Compara las opciones de titulación y elige la tuya. "+ir("titulacion.html","Verlas"));
+    if(k.h<META_H){const f=META_H-k.h,q=s&&s<9?9-s:0;L.push("Suma horas en los módulos: te faltan "+num(f)+(q>1?". Con "+Math.ceil(f/q)+" por semestre las completas en octavo.":"."));}
+    if(k.c<META_C||k.f.length)L.push((k.f.length?"Consigue créditos en lo que te falta: "+k.f.join(", ").replace(/, ([^,]*)$/," y $1")+". ":"Te faltan "+num(META_C-k.c)+" créditos. ")+'<a href="https://franjalibre.campusconcauaq.workers.dev/" target="_blank" rel="noopener">Ver Franja Libre ↗</a>');
+    if(s===6)L.push("El próximo semestre se abre tu servicio social. Ve mirando los programas. "+ir("servicio-social.html","Catálogo"));
+    if(!L.length)L.push(s&&s<7?"Vas al día. Lo siguiente se abre en séptimo: servicio social.":"Reúne tus documentos y preséntalos al Consejo Interno. "+ir("titulacion.html","Lista"));
+    return '<div class="paso-x"><h2>'+(L.length>1?"Tus siguientes pasos":"Tu siguiente paso")+"</h2><ol>"+L.slice(0,3).map(t=>"<li><span>"+t+"</span></li>").join("")+"</ol></div>";
+  }
+  const tres=(k,op)=>'<div class="tres" role="group">'+op.map(o=>'<button type="button" data-k="'+k+'" data-v="'+esc(o[0])+'" aria-pressed="'+(String(mio[k]||"")===String(o[0]||""))+'">'+o[1]+"</button>").join("")+"</div>";
+  function servicio(){
+    return '<div class="av"><h2>Servicio social</h2><p style="margin-top:.3rem">480 horas, en 6 meses como mínimo. ¿Cómo vas?</p>'+tres("ss",[["","Sin empezar"],[1,"En curso"],[2,"Ya tengo mi constancia"]])+'<p class="nota-t">Lo marcas tú y se guarda solo en este teléfono. <a href="servicio-social.html" style="color:var(--teal);font-weight:600">Ver los pasos</a></p></div>';
+  }
+  function opcion(){
+    return '<div class="av"><h2>Opción de titulación</h2><p style="margin-top:.3rem">¿Cuál tienes en mente?</p>'+tres("op",[["","Aún no sé"],["Tesis individual","Tesis individual"],["Tesis colectiva","Tesis colectiva"],["Por promedio","Promedio"],["Cursos y diplomados","Cursos y diplomados"]])+'<p class="nota-t">Se guarda solo en este teléfono; no es una solicitud. <a href="titulacion.html" style="color:var(--teal);font-weight:600">Ver requisitos</a></p></div>';
+  }
+  function pinta(x,a,f){
+    const s=parseInt(a.sem,10)||0;
+    res.innerHTML='<div class="quien"><p><strong>Expediente '+esc(x)+"</strong>"+(a.i?" · iniciales "+esc(a.i):"")+'</p><button type="button" id="otro">Borrar de la pantalla</button></div>'+ruta(a,s)+pasos(a,s)+horas(a.horas,f.horas)+creditos(a.creditos,f.creditos)+
+      (abre("ss",s)?servicio():"")+(abre("op",s)?opcion():"")+(abre("pr",s)||a.practicas?practicas(a.practicas):"");
+    camina(s);
+    res.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const y=scrollY,k=b.dataset.k,v=b.dataset.v;ponMio(k,k==="ss"?Number(v)||0:v);pinta(x,a,f);scrollTo(0,y);const n=[...res.querySelectorAll('[data-k="'+k+'"]')].find(z=>z.dataset.v===v);if(n)n.focus({preventScroll:true});});
+    $("otro").onclick=()=>{pon("pas.exp",null);$("r").checked=false;$("x").value="";res.innerHTML="";$("x").focus();};
+  }
   function mal(t){res.innerHTML='<div class="mal" role="alert">'+esc(t)+"</div>";}
   async function busca(x){
     const b=$("b");b.disabled=true;b.textContent="Consultando…";res.innerHTML="<p class='espera'>Buscando en los registros. Puede tardar unos segundos…</p>";
@@ -298,9 +393,7 @@ const API = "https://script.google.com/macros/s/AKfycbyETOm5vD5bNGCwwsSDYt8VFasm
       const r=await (await fetch(API,{method:"POST",body:JSON.stringify({expediente:x})})).json();
       if(!r.ok){mal(r.error);return;}
       pon("pas.exp",$("r").checked?x:null);
-      const a=r.avance,f=r.fechas||{};
-      res.innerHTML='<div class="quien"><p><strong>Expediente '+esc(x)+"</strong>"+(a.i?" · iniciales "+esc(a.i):"")+'</p><button type="button" id="otro">Borrar de la pantalla</button></div>'+horas(a.horas,f.horas)+creditos(a.creditos,f.creditos)+practicas(a.practicas);
-      $("otro").onclick=()=>{pon("pas.exp",null);$("r").checked=false;$("x").value="";res.innerHTML="";$("x").focus();};
+      leeMio(x); pinta(x,r.avance,r.fechas||{});
     }catch(e){mal("No hubo conexión. Revisa tu internet e inténtalo de nuevo.");}
     finally{b.disabled=false;b.textContent="Consultar";}
   }

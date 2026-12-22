@@ -17,6 +17,7 @@ Reúne en un solo lugar horarios, becas, titulación, servicio social, práctica
 | `consejo.html`, `reglamento.html`, `salones.html` | Consejo interno y normativa |
 | `bolsa.html`, `egresados.html` | Bolsa de trabajo (se genera desde `_bolsa/`) y egresados |
 | `avance.html` | «Mi avance»: cada estudiante consulta lo suyo con su expediente (servidor: Apps Script «Consulta de avance PAS») |
+| `salieron.html` | «De aquí salieron»: vista previa para invitar a egresados; sin enlace desde el sitio hasta tener fichas reales |
 | `portada-pas.jpg` | Imagen de la vista previa al compartir por WhatsApp |
 
 ## Cambio de semestre
