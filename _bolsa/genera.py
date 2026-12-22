@@ -440,6 +440,7 @@ PLANTILLA = """<!DOCTYPE html>
     <a class="volver" href="egresados.html">← Egresados</a>
   </div>
 </header>
+<main>
 
 <section class="hero">
   <svg class="hero-ondas" viewBox="0 0 640 640" aria-hidden="true">
@@ -564,6 +565,8 @@ PLANTILLA = """<!DOCTYPE html>
 <section class="seccion">
   <div class="aviso"><strong>Cómo funciona esta bolsa.</strong> La coordinación revisa una vez al mes portales de empleo, comités de sanidad, dependencias, universidades y empresas del sector, lee cada convocatoria completa y publica aquí lo que sirve a perfiles PAS. Todos los enlaces se comprobaron el {hoy_txt}. Las postulaciones son directas con quien convoca; la UAQ solo difunde. Si buscas plantilla de CV y consejos para tu perfil, están en <a href="egresados.html">Egresados</a>.</div>
 </section>
+
+</main>
 
 <footer>
   <div class="pie-inner">
