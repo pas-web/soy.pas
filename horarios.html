@@ -8,7 +8,7 @@
   · Las clases NO viven aquí: vienen de horario.js, la misma fuente
     que usan la portada y el pase de lista. Para corregir un horario
     se edita solo ese archivo.
-  · La página recuerda en el teléfono el semestre elegido y abre en
+  · La página abre preguntando el semestre (no lo recuerda) y muestra
     el día de hoy. #4 al final de la dirección abre el semestre 4.
   · Celular: «Por día» (con lo que corre y lo que sigue) o «Semana»
     completa en una pantalla. Escritorio: siempre la semana.
@@ -173,6 +173,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   .formatos .ins{display:none}
   .formatos a{min-height:48px}
 }
+.pregunta{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;line-height:1.2;color:var(--monte);margin-bottom:.9rem}
+[hidden],.estado:empty{display:none!important}
 </style>
 <!-- Microsoft Clarity · medición anónima de uso del sitio (proyecto soy.pas) -->
 <script type="text/javascript">
@@ -198,7 +200,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   <div class="hero-inner">
     <p class="eyebrow">Licenciatura PAS · Plan PAS 15</p>
     <h1>Horarios</h1>
-    <p class="hero-bajada">Semestre <span id="cicloTxt">2027-1</span>. Elige tu semestre una vez y la página lo recuerda.</p>
+    <p class="hero-bajada">Semestre <span id="cicloTxt">2027-1</span>. Elige tu semestre y mira tus clases.</p>
   </div>
   <svg class="adorno" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g fill="none" stroke="#9CD4B8" stroke-width="1.8" stroke-linecap="round">
@@ -215,14 +217,17 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
 </section>
 
 <main class="lienzo">
+  <h2 class="pregunta" id="pregunta">¿Qué semestre quieres ver?</h2>
   <div class="sems" id="sems" role="group" aria-label="Elige tu semestre"></div>
   <p class="estado" id="estado" role="status"></p>
+  <div id="conSem" hidden>
   <div class="mandos"><div class="vista" role="group" aria-label="Tipo de vista"><button data-vista="dia">Por día</button><button data-vista="semana">Semana</button></div></div>
   <div id="porDia"><div class="dias" id="dias" role="group" aria-label="Día"></div><div id="agenda"></div></div>
   <div id="semana"><p id="titPrint"></p><div class="grid-wrap"><div class="grid" id="grid"></div></div></div>
   <div id="optativas"></div>
   <div class="llevar"><button class="fuerte" id="bIcs">Guardar en mi calendario</button><button id="bWa">Enviar por WhatsApp</button><button id="bPrint">Imprimir o PDF</button></div>
   <p class="aviso-corto" id="avisoCorto" role="status"></p>
+  </div>
 </main>
 
 <div class="nota-pie">
@@ -254,7 +259,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   const largo=f=>P.fecha(f).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
   const kHoy=P.K[P.fecha(hoy).getDay()], enCiclo=!!P.cicloDe(hoy);
   let hash=location.hash.slice(1); if(!C.sem[hash])hash="";
-  let sem=hash||P.miSem(C)||SEMS[0], dia=CORTO[kHoy]?kHoy:"lun", vista="dia";
+  /* Siempre abre preguntando; solo un enlace con #semestre entra directo. */
+  let sem=hash, dia=CORTO[kHoy]?kHoy:"lun", vista="dia";
   $("cicloTxt").textContent=C.id;
   const ocultas=()=>sem==="8"?P.ocultas(C):[];
   const ses=k=>P.sesiones(C,sem,k,ocultas());
@@ -320,9 +326,9 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
     document.querySelectorAll(".vista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vista===vista));
     $("porDia").style.display=vista==="dia"?"":"none"; $("semana").style.display=vista==="semana"?"":"none";
   }
-  function todo(){pintarSems();estado();pintarDia();pintarSemana();pintarOpt();verVista();}
+  function todo(){pintarSems();$("conSem").hidden=!sem;$("pregunta").hidden=!!sem;if(!sem){$("estado").innerHTML="";return;}estado();pintarDia();pintarSemana();pintarOpt();verVista();}
 
-  $("sems").onclick=e=>{const b=e.target.closest("button");if(!b)return;sem=b.dataset.sem;P.ponSem(C,sem);try{history.replaceState(null,"","#"+sem);}catch(x){}todo();};
+  $("sems").onclick=e=>{const b=e.target.closest("button");if(!b)return;sem=b.dataset.sem;todo();};
   $("dias").onclick=e=>{const b=e.target.closest("button");if(b){dia=b.dataset.dia;pintarDia();}};
   document.querySelector(".vista").onclick=e=>{const b=e.target.closest("button");if(b){vista=b.dataset.vista;verVista();}};
   $("optativas").onchange=()=>{const o=[...$("optativas").querySelectorAll("input:not(:checked)")].map(i=>i.value);P.ponOcultas(C,o);estado();pintarDia();pintarSemana();pintarOpt();};
@@ -356,8 +362,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:3r
   };
   $("bWa").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent(texto()),"_blank","noopener");};
   $("bPrint").onclick=()=>window.print();
-  if(hash)P.ponSem(C,sem);
-  todo(); setInterval(()=>{estado();pintarDia();},60000);
+  todo(); setInterval(()=>{if(!sem)return;estado();pintarDia();},60000);
 })();
 </script>
 <nav class="nav-pas" aria-label="Navegación rápida">
