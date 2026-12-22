@@ -9,7 +9,7 @@ Reúne en un solo lugar horarios, becas, titulación, servicio social, práctica
 | Archivo | Sección |
 |---|---|
 | `horario.js` | **Fuente única** de horarios, ciclos, días sin clases y fechas clave. La leen las cuatro páginas marcadas con ◆ |
-| `index.html` ◆ | Portada: «Tu día», accesos rápidos y trámites |
+| `index.html` ◆ | Portada: botón de «Mi avance», accesos rápidos y trámites |
 | `horarios.html` ◆ | Horario por día y por semana, optativas, calendario del teléfono y WhatsApp |
 | `calendario.html` ◆ | Fechas clave y calendario mes a mes |
 | `asistencia.html` ◆ | Profesores y coordinación: pase de lista, avisos y espacios libres |

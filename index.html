@@ -23,9 +23,8 @@
     de Google Sites para que este inicio sea usable de inmediato.
   · Responsivo móvil-primero: los estudiantes consultan desde
     el celular.
-  · Dic 2026: lo primero es «Tu día»: el grupo se elige una vez, se
-    recuerda en el teléfono y la portada dice qué clase sigue. Los
-    datos vienen de horario.js. En celular los accesos van de dos en
+  · Dic 2026: lo primero es «Mi avance»; los horarios viven solo en
+    su página. El ciclo sale de horario.js. En celular los accesos van de dos en
     dos y la navegación queda fija abajo.
   ═══════════════════════════════════════════════════════════════
 -->
@@ -298,23 +297,10 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:0}
 }
 @media print{.nav-pas{display:none}}
 
-/* ── Tu día ── */
-.tudia{max-width:var(--max);margin:-3.4rem auto 0;padding:0 1.25rem;position:relative;z-index:4}
-.td-caja{background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 10px 30px rgba(14,59,46,.14);padding:1.2rem 1.3rem}
-.td-cab{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
-.td-cab h2{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;line-height:1.2;color:var(--monte)}
-.td-cambia{font:600 .86rem 'Instrument Sans',sans-serif;background:none;border:none;color:var(--teal);text-decoration:underline;min-height:44px;cursor:pointer;white-space:nowrap}
-.td-sub{font-size:.92rem;color:var(--tinta-suave);line-height:1.45}
-.td-sems{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem;max-width:460px}
-.td-sems button{font:700 1.2rem 'Fraunces',serif;min-height:56px;border:1.5px solid var(--teal);border-radius:13px;background:#fff;color:var(--teal);cursor:pointer}
-.td-lista{list-style:none;margin-top:.6rem}
-.td-lista li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.7rem;padding:.5rem 0;border-top:1px solid #EFEADD;line-height:1.3}
-.td-lista b{font-variant-numeric:tabular-nums}
-.td-lista .paso{color:#66716C}.td-lista .ahora{color:#14706B;font-weight:700}
-.td-pie{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:.5rem;padding-top:.6rem;border-top:1px solid var(--linea);font-size:.9rem}
-.td-pie a{font-weight:700;color:var(--teal);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+/* ── Mi avance ── */
+.tudia{max-width:var(--max);margin:-2.2rem auto 0;padding:0 1.25rem;position:relative;z-index:4}
 .tudia + .rapidos{margin-top:1rem}
-.td-av{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.8rem;background:var(--teal);color:#fff;text-decoration:none;border-radius:14px;padding:.75rem 1.2rem;min-height:54px;line-height:1.3}
+.td-av{display:flex;justify-content:space-between;align-items:center;gap:1rem;box-shadow:0 10px 30px rgba(14,59,46,.2);background:var(--teal);color:#fff;text-decoration:none;border-radius:14px;padding:.75rem 1.2rem;min-height:54px;line-height:1.3}
 .td-av strong{font-family:'Fraunces',serif;font-size:1.12rem;margin-right:.45rem}
 .td-av:hover,.td-av:focus-visible{background:#0F5B52}
 .hero-inner{padding-bottom:7.5rem}
@@ -330,8 +316,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:0}
   h1 br,.hero-bajada{display:none}
   .ciclo-chip{margin-top:.7rem;padding:.25rem .8rem}
   .friso{display:none}
-  .tudia{margin-top:-3.3rem;padding:0 1rem}
-  .td-caja{padding:1rem 1.05rem .5rem}
+  .tudia{margin-top:-2rem;padding:0 1rem}
   .rapidos{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;padding:0 1rem}
   .rapidos .tarjeta{padding:.85rem .9rem;display:flex;align-items:center;gap:.65rem;min-height:64px;box-shadow:none}
   .rapidos .tarjeta .icono{width:36px;height:36px;margin:0;flex:none}
@@ -514,7 +499,7 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:0}
   </svg>
 </section>
 
-<section class="tudia" aria-label="Tu día"><div class="td-caja" id="tudia"><p class="td-sub">Consulta tu <a href="horarios.html">horario del semestre</a>.</p></div><a class="td-av" href="avance.html"><span><strong>Mi avance</strong> tu ruta a la titulación</span><span aria-hidden="true">→</span></a></section>
+<section class="tudia" aria-label="Mi avance"><a class="td-av" href="avance.html"><span><strong>Mi avance</strong> tu ruta a la titulación</span><span aria-hidden="true">→</span></a></section>
 
 <nav class="rapidos" aria-label="Accesos rápidos">
   <a class="tarjeta t-horarios" href="horarios.html">
@@ -638,41 +623,8 @@ footer{background:var(--crema-2);border-top:1px solid var(--linea);margin-top:0}
 </script>
 <script src="horario.js"></script>
 <script>
-/* Tu día: la clase que corre o la que sigue, y la próxima fecha del calendario. */
-(function(){
-  const P=PAS, caja=document.getElementById("tudia"), hoy=P.iso(new Date()), C=P.vigente(hoy), SEMS=Object.keys(C.sem);
-  const larga=f=>P.fecha(f).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
-  const may=t=>t[0].toUpperCase()+t.slice(1);
-  document.getElementById("cicloChip").textContent="Ciclo "+C.id;
-  let elegir=false;
-  function proxima(){
-    const e=P.FECHAS.find(x=>x.d1>hoy&&!/captura/.test(x.cat)); if(!e)return "";
-    const n=Math.round((P.fecha(e.d1)-P.fecha(hoy))/864e5);
-    return '<a href="calendario.html">'+e.t.replace("*","")+": "+(n===1?"mañana":"en "+n+" días")+" →</a>";
-  }
-  function pintar(){
-    const sem=P.miSem(C), d=new Date(), m=d.getHours()*60+d.getMinutes();
-    if(!sem||elegir){
-      caja.innerHTML='<div class="td-cab"><h2>¿En qué semestre vas?</h2></div><p class="td-sub">Elígelo una vez y aquí verás tus clases del día.</p><div class="td-sems">'+SEMS.map(s=>'<button data-sem="'+s+'" aria-label="Semestre '+s+'">'+s+'°</button>').join("")+'</div><div class="td-pie">'+proxima()+"</div>";
-      return;
-    }
-    const oc=sem==="8"?P.ocultas(C):[]; let f=hoy<C.desde?C.desde:hoy, l=[];
-    for(let i=0;i<40&&f<=C.hasta;i++,f=P.mas(f,1)){
-      if(C.descansos[f])continue;
-      l=P.sesiones(C,sem,P.K[P.fecha(f).getDay()],oc);
-      if(l.some(x=>!x.franja&&(f!==hoy||P.min(x.fin)>m)))break; l=[];
-    }
-    const tit=!l.length?"Fin de clases":f===hoy?"Hoy tienes clase":f===P.mas(hoy,1)?"Mañana":may(larga(f));
-    caja.innerHTML='<div class="td-cab"><h2>'+tit+'</h2><button class="td-cambia">Semestre '+sem+'</button></div>'+
-      (hoy<C.desde?'<p class="td-sub">Primer día de clases del ciclo '+C.id+".</p>":C.descansos[hoy]?'<p class="td-sub">Hoy no hay clases: '+C.descansos[hoy].toLowerCase()+".</p>":"")+
-      '<ul class="td-lista">'+l.map(x=>{const e=f!==hoy?"":P.min(x.fin)<=m?"paso":P.min(x.ini)<=m?"ahora":"";
-        return '<li class="'+e+'"><b>'+x.ini+"</b><span>"+x.m+(e==="ahora"?" · ahora":"")+"</span></li>";}).join("")+
-      '</ul><div class="td-pie"><a href="horarios.html#'+sem+'">Ver toda la semana →</a>'+proxima()+"</div>";
-  }
-  caja.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.sem){P.ponSem(C,b.dataset.sem);elegir=false;}else elegir=true; pintar();});
-  pintar(); setInterval(()=>{if(!elegir)pintar();},60000);
-})();
+/* Ciclo vigente en la portada (sale de horario.js) */
+document.getElementById("cicloChip").textContent="Ciclo "+PAS.vigente(PAS.iso(new Date())).id;
 </script>
 <nav class="nav-pas" aria-label="Navegación rápida">
   <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Inicio</a>
