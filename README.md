@@ -6,17 +6,25 @@ Reúne en un solo lugar horarios, becas, titulación, servicio social, práctica
 
 ## Estructura del sitio
 
-| Archivo | Sección | Estado |
-|---|---|---|
-| `index.html` | Portada con accesos rápidos, Procedimientos e Información | ✅ Rediseñada |
-| `practicas.html` | Prácticas profesionales (proceso en 2 etapas: Alta y Conclusión) | ✅ Rediseñada |
-| `horas.html` | Horas extracurriculares (150 h CIDAF + 5 créditos) | ✅ Rediseñada |
-| `egresados.html` | Egresados (cédula, CV, LinkedIn, OCCMundial) | ✅ Rediseñada |
-| `servicio-social.html` | Servicio Social (proceso en 4 etapas) | ✅ Rediseñada |
-| `consejo.html` | Consejo interno (solicitudes, plazos, actas, calendario) | ✅ Rediseñada |
-| Becas, Titulación, Horarios, Inscripción, Movilidad, Salidas de campo, Certificaciones, Seminarios | Enlazadas al Google Sites original | ⏳ Pendientes de migrar |
+| Archivo | Sección |
+|---|---|
+| `horario.js` | **Fuente única** de horarios, ciclos, días sin clases y fechas clave. La leen las cuatro páginas marcadas con ◆ |
+| `index.html` ◆ | Portada: «Tu día», accesos rápidos y trámites |
+| `horarios.html` ◆ | Horario por día y por semana, optativas, calendario del teléfono y WhatsApp |
+| `calendario.html` ◆ | Fechas clave y calendario mes a mes |
+| `asistencia.html` ◆ | Profesores y coordinación: pase de lista, avisos y espacios libres |
+| `practicas.html`, `servicio-social.html`, `titulacion.html`, `movilidad.html`, `horas.html` | Trámites |
+| `consejo.html`, `reglamento.html`, `salones.html` | Consejo interno y normativa |
+| `bolsa.html`, `egresados.html` | Bolsa de trabajo (se genera desde `_bolsa/`) y egresados |
+| `portada-pas.jpg` | Imagen de la vista previa al compartir por WhatsApp |
 
-Cada archivo HTML es **autocontenido**: lleva incrustados sus estilos, el logo y el favicon. No hay dependencias de compilación ni carpetas de recursos — subir el archivo es publicar la página.
+## Cambio de semestre
+
+1. En `horario.js`, agregar un bloque al final de `CICLOS` con sus fechas, sus días sin clases y las materias de cada grupo. No borrar los anteriores: Coordinación los usa para consultar registros.
+2. En el mismo archivo, actualizar `FECHAS`; en `calendario.html`, `DIAS_DATA` y los meses que se dibujan.
+3. En la hoja «Asistencia PAS», pestaña Alumnos, poner a cada estudiante su nuevo semestre.
+
+Cada archivo HTML lleva incrustados sus estilos, el logo y el favicon; lo único compartido es `horario.js`. No hay dependencias de compilación ni carpetas de recursos — subir el archivo es publicar la página.
 
 ## Cómo funciona el contenido (arquitectura híbrida)
 
@@ -45,11 +53,11 @@ Decisiones de diseño y técnica que las páginas nuevas deben respetar (cada ar
 
 ## Pendientes
 
-- [ ] Activar `og:image` en las seis páginas: descomentar la línea correspondiente en cada `<head>` y poner la URL pública del logo (requiere subir `logo_PAS_transparente.png` al repositorio).
 - [ ] Fijar permiso "Lector" en Drive a las dos bases de datos de Horas extracurriculares.
 - [ ] Plantilla de solicitud de "Créditos" del Consejo: en el sitio original es una imagen sin documento; falta la URL del documento real para integrarla.
 - [ ] Correo de contacto de coordinación en las cajas de ayuda de Prácticas y Horas.
-- [ ] Migrar las ocho secciones restantes (Titulación es la prioritaria).
+- [ ] Migrar Becas, que sigue en Google Sites.
+- [ ] Fechas de las sesiones del Consejo 2027-1 en `consejo.html`.
 
 ## Créditos
 
